@@ -1,0 +1,38 @@
+import { Link } from "react-router-dom";
+
+const COLS = [
+  { title: "For Job Seekers", links: [["Find Jobs", "/jobs"], ["Create Profile", "/login?tab=signup"], ["Job Alerts", "/seeker/alerts"], ["Career Resources", "/help"]] },
+  { title: "For Employers", links: [["Find Talent", "/talent"], ["Post a Job", "/employer/post-job"], ["Hiring Plans", "/pricing"], ["Business Solutions", "/pricing"]] },
+  { title: "Company", links: [["About Geeggle", "/about"], ["How It Works", "/how-it-works"], ["Pricing", "/pricing"], ["Contact Us", "/contact"]] },
+  { title: "Support", links: [["Help Center", "/help"], ["Safety & Trust", "/help"], ["Community Guidelines", "/help"], ["Report an Issue", "/contact"]] },
+];
+
+/** Footer from the designer's HTML */
+const Footer = () => (
+  <div className="gg-site">
+    <footer className="site-footer">
+      <div className="container">
+        <div className="footer-main">
+          <div className="footer-brand">
+            <Link to="/" className="logo"><img src="/assets/images/geeggle-logo.webp" alt="Geeggle" /></Link>
+            <p>Jobs, gigs and talent — all in one place.</p>
+            <div className="social-links">
+              <a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="YouTube">▶</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="X">𝕏</a>
+            </div>
+          </div>
+          {COLS.map((c) => (
+            <div className="footer-column" key={c.title}>
+              <h3>{c.title}</h3>
+              {c.links.map(([label, to]) => <Link key={label} to={to}>{label}</Link>)}
+            </div>
+          ))}
+        </div>
+        <div className="footer-bottom">
+          <p>© {new Date().getFullYear()} Geeggle. All rights reserved.</p>
+          <div className="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookies</a></div>
+        </div>
+      </div>
+    </footer>
+  </div>
+);
+export default Footer;
