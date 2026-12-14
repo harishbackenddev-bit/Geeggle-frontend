@@ -107,7 +107,7 @@
 /* CONTAINER */
 .gg-site .container {
     width: 100%;
-    max-width: 1600px;
+    max-width: 2000px;
     padding: 0 40px;
     margin: auto;
 }
@@ -222,7 +222,6 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
-    min-height: 370px;
     padding-top: 20px;
     padding-bottom: 15px;
 }
@@ -246,7 +245,7 @@
 }
 
 .gg-site .hero-content p {
-    line-height: 1.65;
+     line-height: 1.65;
     margin-bottom: 18px;
 }
 
@@ -256,12 +255,12 @@
 }
 
 .gg-site .hero-buttons .btn {
-    padding: 13px 24px;
+   padding: 13px 24px;
     font-size: 15px;
 }
 
 .gg-site .hero-image {
-    height: 350px;
+   height: 350px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -269,19 +268,35 @@
 }
 
 .gg-site section.banner-main {
-    background: url(/assets/images/hero-banner.webp);
+    background: url(/assets/images/hero_final.webp);
     background-repeat: no-repeat;
     background-size: cover;
-    padding: 80px 20px;
+    /* padding: 80px 20px; */
 }
 
 .gg-site .right_col_hero img {
     max-width: 200px;
 }
 
+.gg-site .hero-content {
+    padding: 80px 20px 110px;
+}
+
+gg-site .right_col_main > img {
+    max-width: 670px;
+    width: 100% !important;
+    position: absolute;
+    top: 0;
+    right: calc(100% / 5 - 170px);
+}
+
+gg-site .right_col_hero img {
+    max-width: 173px;
+}
+
 .gg-site .right_col_hero img:nth-child(1) {
     position: absolute;
-    right: 250px;
+    right: 120px;
     top: 39px;
     opacity: 0;
     animation: firstImage 8s ease-in-out infinite;
@@ -289,8 +304,8 @@
 
 .gg-site .right_col_hero img:nth-child(2) {
     position: absolute;
-    right: 150px;
-    bottom: 175px;
+    right: 27px;
+    bottom: 212px;
     opacity: 0;
     animation: secondImage 8s ease-in-out infinite;
     z-index: 0;
@@ -298,8 +313,8 @@
 
 .gg-site .right_col_hero img:nth-child(3) {
     position: absolute;
-    right: 145px;
-    bottom: 41px;
+    right: 50px;
+    bottom: 85px;
     opacity: 0;
     animation: thirdImage 8s ease-in-out infinite;
     z-index: 0;

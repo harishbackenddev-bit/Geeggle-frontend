@@ -41,14 +41,21 @@ const Home = () => {
               <Link to="/talent" className="btn btn-outline">Hire Talent <img src={`${IMG}/right.webp`} alt="" /></Link>
             </div> */}
 
-                      <div className="hero-buttons">
+            <div className="hero-buttons">
               <Link to="/" className="btn btn-green">Find Work <img src={`${IMG}/right.webp`} alt="" /></Link>
               <Link to="/" className="btn btn-outline">Hire Talent <img src={`${IMG}/right.webp`} alt="" /></Link>
             </div>
           </div>
-          <div className="right_col_hero">
-            <img src={`${IMG}/hero_1.webp`} alt="" /><img src={`${IMG}/hero_2.webp`} alt="" /><img src={`${IMG}/hero_3.webp`} alt="" />
+
+          <div className="right_col_main">
+            <img src="./assets/images/right_main.webp"/>
+              <div className="right_col_hero ">
+                <img src={`${IMG}/hero_1.webp`} alt="" /><img src={`${IMG}/hero_2.webp`} alt="" /><img src={`${IMG}/hero_3.webp`} alt="" />
+              </div>
+
           </div>
+
+
         </div>
       </section>
 
@@ -86,7 +93,7 @@ const Home = () => {
         </div>
       </section> */}
 
-           <section>
+      <section>
         <div className="container categories">
           <div className="section-heading"><h2>Explore by Category</h2><Link to="/" className="view-all">View All Categories →</Link></div>
           <div className="category-grid">
@@ -144,60 +151,60 @@ const Home = () => {
       </section> */}
 
       <section>
-  <div className="container marketplace-grid">
-    <div className="market-card">
-      <div className="section-heading">
-        <h2>Latest Jobs & Gigs</h2>
-        <Link to="/" className="view-all">View All Jobs →</Link>
-      </div>
+        <div className="container marketplace-grid">
+          <div className="market-card">
+            <div className="section-heading">
+              <h2>Latest Jobs & Gigs</h2>
+              <Link to="/" className="view-all">View All Jobs →</Link>
+            </div>
 
-      {realJobs.length ? realJobs.map((j) => (
-        <div className="job-item" key={j._id}>
-          <div className="job-icon job-icon-letter">
-            {(j.company?.name || j.title)[0]}
+            {realJobs.length ? realJobs.map((j) => (
+              <div className="job-item" key={j._id}>
+                <div className="job-icon job-icon-letter">
+                  {(j.company?.name || j.title)[0]}
+                </div>
+                <div className="job-details">
+                  <h3><Link to="/">{j.title}</Link></h3>
+                  <p>{j.workMode} {j.priceType === "Fixed" ? "Fixed Price" : j.jobType}</p>
+                </div>
+                <span className="price-tag">{formatBudget(j)}</span>
+                <span className="bookmark">
+                  <SaveButton plain kind="job" id={j._id} saved={j.saved} className="gg-save">
+                    <img src={`${IMG}/user_main.webp`} alt="" />
+                  </SaveButton>
+                </span>
+              </div>
+            )) : !lj && <p className="no-data">No jobs have been posted yet.</p>}
           </div>
-          <div className="job-details">
-            <h3><Link to="/">{j.title}</Link></h3>
-            <p>{j.workMode} {j.priceType === "Fixed" ? "Fixed Price" : j.jobType}</p>
+
+          <div className="market-card">
+            <div className="section-heading">
+              <h2>Featured Talent</h2>
+              <Link to="/" className="view-all">View All Talent →</Link>
+            </div>
+
+            {realTalent.length ? realTalent.map((t) => (
+              <div className="talent-item" key={t._id}>
+                {t.avatar ? (
+                  <img src={`${import.meta.env.VITE_API_URL || "http://localhost:8000"}${t.avatar}`} alt={t.fullName} />
+                ) : (
+                  <span className="avatar-fallback">{initials(t.fullName)}</span>
+                )}
+
+                <div className="talent-details">
+                  <h3>
+                    <Link to="/">{t.fullName}</Link> <span className="verified">●</span>
+                  </h3>
+                  {t.headline && <p>{t.headline}</p>}
+                  <p>{[t.country && `📍 ${t.country}`, t.hourlyRate ? `$${t.hourlyRate} / hr` : ""].filter(Boolean).join(" ")}</p>
+                </div>
+
+                <MessageButton userId={t._id} className="message-btn">☏ Message</MessageButton>
+              </div>
+            )) : !lt && <p className="no-data">No talent profiles available yet.</p>}
           </div>
-          <span className="price-tag">{formatBudget(j)}</span>
-          <span className="bookmark">
-            <SaveButton plain kind="job" id={j._id} saved={j.saved} className="gg-save">
-              <img src={`${IMG}/user_main.webp`} alt="" />
-            </SaveButton>
-          </span>
         </div>
-      )) : !lj && <p className="no-data">No jobs have been posted yet.</p>}
-    </div>
-
-    <div className="market-card">
-      <div className="section-heading">
-        <h2>Featured Talent</h2>
-        <Link to="/" className="view-all">View All Talent →</Link>
-      </div>
-
-      {realTalent.length ? realTalent.map((t) => (
-        <div className="talent-item" key={t._id}>
-          {t.avatar ? (
-            <img src={`${import.meta.env.VITE_API_URL || "http://localhost:8000"}${t.avatar}`} alt={t.fullName} />
-          ) : (
-            <span className="avatar-fallback">{initials(t.fullName)}</span>
-          )}
-
-          <div className="talent-details">
-            <h3>
-              <Link to="/">{t.fullName}</Link> <span className="verified">●</span>
-            </h3>
-            {t.headline && <p>{t.headline}</p>}
-            <p>{[t.country && `📍 ${t.country}`, t.hourlyRate ? `$${t.hourlyRate} / hr` : ""].filter(Boolean).join(" ")}</p>
-          </div>
-
-          <MessageButton userId={t._id} className="message-btn">☏ Message</MessageButton>
-        </div>
-      )) : !lt && <p className="no-data">No talent profiles available yet.</p>}
-    </div>
-  </div>
-</section>
+      </section>
 
       {/* BENEFITS */}
       <section>
@@ -220,7 +227,7 @@ const Home = () => {
               <p>Join Geeggle today and find the right people for any work, anywhere.</p>
               {/* <Link to="/login?tab=signup">Sign Up Free →</Link> */}
               <Link to="/">Sign Up Free →</Link>
-              </div>
+            </div>
           </div>
         </div>
       </section>
