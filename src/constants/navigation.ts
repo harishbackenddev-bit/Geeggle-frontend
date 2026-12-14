@@ -14,11 +14,11 @@ export interface NavItem { label: string; to: string; icon: LucideIcon; badgeKey
 // ];
 
 export const PUBLIC_NAV = [
-  { label: "Find Jobs", to: "/" },
-  { label: "Find Talent", to: "/" },
-  { label: "Post a Job", to: "/" },
-  { label: "How It Works", to: "/" },
-  { label: "Pricing", to: "/" },
+  { label: "Find Jobs", to: "/test" },
+  { label: "Find Talent", to: "/test" },
+  { label: "Post a Job", to: "/test" },
+  { label: "How It Works", to: "/test" },
+  { label: "Pricing", to: "/test" },
 ];
 
 export const SEEKER_SIDEBAR: NavItem[] = [

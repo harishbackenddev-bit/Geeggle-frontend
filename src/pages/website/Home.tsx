@@ -72,12 +72,26 @@ const Home = () => {
       </section>
 
       {/* CATEGORIES */}
-      <section>
+      {/* <section>
         <div className="container categories">
           <div className="section-heading"><h2>Explore by Category</h2><Link to="/jobs" className="view-all">View All Categories →</Link></div>
           <div className="category-grid">
             {CATEGORY_CARDS.map(([img, a, b, name]) => (
               <Link key={img} to={`/jobs?category=${encodeURIComponent(name)}`} className="category-card">
+                <span className="category-icon"><img src={`${IMG}/${img}.webp`} alt="" /></span>
+                <h4>{a}<br />{b}</h4>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section> */}
+
+           <section>
+        <div className="container categories">
+          <div className="section-heading"><h2>Explore by Category</h2><Link to="/" className="view-all">View All Categories →</Link></div>
+          <div className="category-grid">
+            {CATEGORY_CARDS.map(([img, a, b, name]) => (
+              <Link key={img} to={`/`} className="category-card">
                 <span className="category-icon"><img src={`${IMG}/${img}.webp`} alt="" /></span>
                 <h4>{a}<br />{b}</h4>
               </Link>
