@@ -107,9 +107,10 @@
 /* CONTAINER */
 .gg-site .container {
     width: 100%;
-    max-width: 2000px;
-    padding: 0 40px;
+    max-width: 1600px;
+    padding: 0 20px;
     margin: auto;
+    position: relative;
 }
 
 /* HEADER */
@@ -121,7 +122,7 @@
     background: #fff;
 }
 
-.gg-site a.logo {
+.gg-site a.logo {YYY
     max-width: 200px !important;
     width: 100% !important;
 }
