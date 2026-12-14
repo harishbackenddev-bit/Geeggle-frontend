@@ -1,3 +1,4 @@
+import { websiteApi } from "@/services";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /** Tiny data hook: const { data, loading, error, reload } = useFetch(() => api.get(..), [deps]) */
@@ -37,3 +38,9 @@ export function useDebounce<T>(value: T, delay = 400) {
   }, [value, delay]);
   return v;
 }
+
+/** Distinct locations of active jobs (from the API) for search dropdowns */
+export const useLocations = (): string[] => {
+  const { data } = useFetch<{ data: string[] }>(() => websiteApi.locations(), []);
+  return data?.data || [];
+};

@@ -11,13 +11,12 @@ export const RichTextEditor = ({ value, onChange, placeholder = "Describe the jo
     { i: List, c: "insertUnorderedList" }, { i: ListOrdered, c: "insertOrderedList" },
   ];
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-100">
-      <div className="flex gap-1 border-b border-slate-100 bg-slate-50 p-1.5">
-        {tools.map(({ i: Icon, c }) => <button key={c} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => cmd(c)} className="rounded-lg p-2 hover:bg-white"><Icon className="h-4 w-4" /></button>)}
-        <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { const u = prompt("Link URL (https://…)"); if (u && /^https?:\/\//.test(u)) cmd("createLink", u); }} className="rounded-lg p-2 hover:bg-white"><Link2 className="h-4 w-4" /></button>
+    <div className="ui-rte">
+      <div className="ui-rte__bar">
+        {tools.map(({ i: Icon, c }) => <button key={c} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => cmd(c)} aria-label={c}><Icon size={16} /></button>)}
+        <button type="button" aria-label="Link" onMouseDown={(e) => e.preventDefault()} onClick={() => { const u = prompt("Link URL (https://…)"); if (u && /^https?:\/\//.test(u)) cmd("createLink", u); }}><Link2 size={16} /></button>
       </div>
-      <div ref={ref} contentEditable suppressContentEditableWarning data-placeholder={placeholder} onInput={() => onChange(ref.current?.innerHTML || "")}
-        className="prose-sm min-h-[160px] px-4 py-3 text-sm outline-none empty:before:text-ink-mute empty:before:content-[attr(data-placeholder)] [&_a]:text-brand-600 [&_li]:ml-5 [&_ol]:list-decimal [&_ul]:list-disc" />
+      <div ref={ref} contentEditable suppressContentEditableWarning data-placeholder={placeholder} onInput={() => onChange(ref.current?.innerHTML || "")} className="ui-rte__body" />
     </div>
   );
 };

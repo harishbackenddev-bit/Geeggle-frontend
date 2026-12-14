@@ -1,10 +1,49 @@
 import { Link } from "react-router-dom";
 
+// const COLS = [
+//   { title: "For Job Seekers", links: [["Find Jobs", "/jobs"], ["Create Profile", "/login?tab=signup"], ["Job Alerts", "/seeker/alerts"], ["Career Resources", "/help"]] },
+//   { title: "For Employers", links: [["Find Talent", "/talent"], ["Post a Job", "/employer/post-job"], ["Hiring Plans", "/pricing"], ["Business Solutions", "/pricing"]] },
+//   { title: "Company", links: [["About Geeggle", "/about"], ["How It Works", "/how-it-works"], ["Pricing", "/pricing"], ["Contact Us", "/contact"]] },
+//   { title: "Support", links: [["Help Center", "/help"], ["Safety & Trust", "/help"], ["Community Guidelines", "/help"], ["Report an Issue", "/contact"]] },
+// ];
+
 const COLS = [
-  { title: "For Job Seekers", links: [["Find Jobs", "/jobs"], ["Create Profile", "/login?tab=signup"], ["Job Alerts", "/seeker/alerts"], ["Career Resources", "/help"]] },
-  { title: "For Employers", links: [["Find Talent", "/talent"], ["Post a Job", "/employer/post-job"], ["Hiring Plans", "/pricing"], ["Business Solutions", "/pricing"]] },
-  { title: "Company", links: [["About Geeggle", "/about"], ["How It Works", "/how-it-works"], ["Pricing", "/pricing"], ["Contact Us", "/contact"]] },
-  { title: "Support", links: [["Help Center", "/help"], ["Safety & Trust", "/help"], ["Community Guidelines", "/help"], ["Report an Issue", "/contact"]] },
+  {
+    title: "For Job Seekers",
+    links: [
+      ["Find Jobs", "/"],
+      ["Create Profile", "/"],
+      ["Job Alerts", "/"],
+      ["Career Resources", "/"],
+    ],
+  },
+  {
+    title: "For Employers",
+    links: [
+      ["Find Talent", "/"],
+      ["Post a Job", "/"],
+      ["Hiring Plans", "/"],
+      ["Business Solutions", "/"],
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      ["About Geeggle", "/"],
+      ["How It Works", "/"],
+      ["Pricing", "/"],
+      ["Contact Us", "/"],
+    ],
+  },
+  {
+    title: "Support",
+    links: [
+      ["Help Center", "/"],
+      ["Safety & Trust", "/"],
+      ["Community Guidelines", "/"],
+      ["Report an Issue", "/"],
+    ],
+  },
 ];
 
 /** Footer from the designer's HTML */

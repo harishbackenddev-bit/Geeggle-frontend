@@ -62,12 +62,23 @@ const Navbar = () => {
             {links.map((l) => <NavLink key={l.to} to={l.to} onClick={() => setOpen(false)} className={({ isActive }) => (isActive ? "active" : "")}>{l.label}</NavLink>)}
           </nav>
 
-          <div className="header-actions">
+          {/* <div className="header-actions">
             {isAuthenticated ? (<><NotificationBell /><UserMenu /></>) : (
               <>
                 <span className="language">◎ EN⌄</span>
                 <Link to="/login" className="btn btn-outline">Log In</Link>
                 <Link to="/login?tab=signup" className="btn btn-green">Sign Up Free</Link>
+              </>
+            )}
+            <button className="nav-toggle" aria-label="Menu" onClick={() => setOpen((o) => !o)}>{open ? "✕" : "☰"}</button>
+          </div> */}
+
+                    <div className="header-actions">
+            {isAuthenticated ? (<><NotificationBell /><UserMenu /></>) : (
+              <>
+                <span className="language">◎ EN⌄</span>
+                <Link to="/" className="btn btn-outline">Log In</Link>
+                <Link to="/" className="btn btn-green">Sign Up Free</Link>
               </>
             )}
             <button className="nav-toggle" aria-label="Menu" onClick={() => setOpen((o) => !o)}>{open ? "✕" : "☰"}</button>

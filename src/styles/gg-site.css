@@ -218,48 +218,49 @@
 }
 
 /* HERO */
-.hero {
+.gg-site .hero {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
+    min-height: 370px;
     padding-top: 20px;
     padding-bottom: 15px;
 }
 
-section.hero {
+.gg-site section.hero {
     background: url(/assets/images/banner.webp);
     background-repeat: no-repeat;
     background-size: cover;
     max-width: 100% !important;
 }
 
-.hero-content h1 {
+.gg-site .hero-content h1 {
     font-weight: 800;
     line-height: 1.12;
     letter-spacing: -2px;
     margin-bottom: 15px;
 }
 
-.hero-content h1 span {
+.gg-site .hero-content h1 span {
     color: var(--green);
 }
 
-.hero-content p {
+.gg-site .hero-content p {
     line-height: 1.65;
     margin-bottom: 18px;
 }
 
-.hero-buttons {
+.gg-site .hero-buttons {
     display: flex;
     gap: 14px;
 }
 
-.hero-buttons .btn {
+.gg-site .hero-buttons .btn {
     padding: 13px 24px;
     font-size: 15px;
 }
 
-.hero-image {
+.gg-site .hero-image {
     height: 350px;
     display: flex;
     align-items: center;
@@ -267,118 +268,87 @@ section.hero {
     position: relative;
 }
 
-section.banner-main {
-    background: url(/assets/images/hero_final.webp);
+.gg-site section.banner-main {
+    background: url(/assets/images/hero-banner.webp);
     background-repeat: no-repeat;
     background-size: cover;
+    padding: 80px 20px;
 }
 
-.hero-content {
-    padding: 80px 20px 110px;
+.gg-site .right_col_hero img {
+    max-width: 200px;
 }
 
-.right_col_main>img {
-    max-width: 670px;
-    width: 100% !important;
+.gg-site .right_col_hero img:nth-child(1) {
     position: absolute;
-    top: 0;
-    right: calc(100% / 5 - 170px);
-}
-
-.right_col_hero img {
-    max-width: 173px;
-}
-
-.right_col_hero img:nth-child(1) {
-    position: absolute;
-    right: 120px;
+    right: 250px;
     top: 39px;
     opacity: 0;
     animation: firstImage 8s ease-in-out infinite;
 }
 
-.right_col_hero img:nth-child(2) {
+.gg-site .right_col_hero img:nth-child(2) {
     position: absolute;
-    right: 27px;
-    bottom: 212px;
+    right: 150px;
+    bottom: 175px;
     opacity: 0;
     animation: secondImage 8s ease-in-out infinite;
     z-index: 0;
 }
 
-.right_col_hero img:nth-child(3) {
+.gg-site .right_col_hero img:nth-child(3) {
     position: absolute;
-    right: 50px;
-    bottom: 85px;
+    right: 145px;
+    bottom: 41px;
     opacity: 0;
     animation: thirdImage 8s ease-in-out infinite;
     z-index: 0;
 }
 
 @keyframes firstImage {
-
-    0%,
-    5% {
+    0%, 5% {
         opacity: 0;
     }
-
-    15%,
-    75% {
+    15%, 75% {
         opacity: 1;
     }
-
-    90%,
-    100% {
+    90%, 100% {
         opacity: 0;
     }
 }
 
 @keyframes secondImage {
-
-    0%,
-    20% {
+    0%, 20% {
         opacity: 0;
     }
-
-    30%,
-    75% {
+    30%, 75% {
         opacity: 1;
     }
-
-    90%,
-    100% {
+    90%, 100% {
         opacity: 0;
     }
 }
 
 @keyframes thirdImage {
-
-    0%,
-    35% {
+    0%, 35% {
         opacity: 0;
     }
-
-    45%,
-    75% {
+    45%, 75% {
         opacity: 1;
     }
-
-    90%,
-    100% {
+    90%, 100% {
         opacity: 0;
     }
 }
-
-section.banner-main {
+.gg-site section.banner-main {
     position: relative;
 }
 
-.hero-image img {
+.gg-site .hero-image img {
     width: 100%;
     height: 100%;
     object-fit: contain;
 }
-
 
 /* SEARCH */
 .gg-site .search-wrapper {

@@ -1,15 +1,20 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Archive, Paperclip, Search, Send, Smile, ArrowLeft } from "lucide-react";
+import { Archive, FileText, Paperclip, Search, Send, Smile, ArrowLeft, X } from "lucide-react";
 import toast from "react-hot-toast";
-import { Avatar, Card, EmptyState, PageLoader, PillTabs } from "@/components/ui";
+import { Avatar, Card, EmptyState, NoData, PageLoader, PillTabs } from "@/components/ui";
 import { chatApi } from "@/services";
 import { useFetch, useDebounce } from "@/hooks/useFetch";
 import { useAuth } from "@/context/AuthContext";
 import { errMsg } from "@/lib/api";
-import { cn, formatDate } from "@/lib/utils";
+import { assetUrl, cn, formatDate } from "@/lib/utils";
 
 const shortTime = (d: string) => { const dt = new Date(d); const same = dt.toDateString() === new Date().toDateString(); return same ? dt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : formatDate(d, { month: "short", day: "numeric" }); };
+
+const MAX_FILES = 5, MAX_MB = 10;
+const ALLOWED = /\.(pdf|docx?|xlsx?|pptx?|txt|csv|jpe?g|png|webp)$/i;
+const isImage = (n: string) => /\.(jpe?g|png|webp)$/i.test(n);
+const sizeLabel = (b = 0) => (b > 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
 
 const Messages = () => {
   const { user } = useAuth();
@@ -21,7 +26,10 @@ const Messages = () => {
   const [text, setText] = useState("");
   const [msgs, setMsgs] = useState<any[]>([]);
   const [peer, setPeer] = useState<any>(null);
+  const [files, setFiles] = useState<File[]>([]);
+  const [sending, setSending] = useState(false);
   const bottom = useRef<HTMLDivElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
   const { data: list, reload } = useFetch<any>(() => chatApi.conversations({ filter, search: s }), [filter, s]);
 
   // start a conversation via ?to=<userId>
@@ -34,43 +42,63 @@ const Messages = () => {
   useEffect(() => { if (!active) return; load(active); const t = setInterval(() => load(active), 8000); return () => clearInterval(t); }, [active]); // eslint-disable-line
   useEffect(() => { bottom.current?.scrollIntoView({ behavior: "smooth" }); }, [msgs.length]);
 
+  const pick = (list: FileList | null) => {
+    if (!list) return;
+    const next = [...files];
+    for (const f of Array.from(list)) {
+      if (!ALLOWED.test(f.name)) { toast.error(`${f.name}: file type not allowed`); continue; }
+      if (f.size > MAX_MB * 1024 * 1024) { toast.error(`${f.name} is larger than ${MAX_MB}MB`); continue; }
+      if (next.length >= MAX_FILES) { toast.error(`You can attach up to ${MAX_FILES} files`); break; }
+      next.push(f);
+    }
+    setFiles(next);
+  };
   const send = async (e: FormEvent) => {
-    e.preventDefault(); if (!text.trim()) return;
-    const t = text; setText("");
-    try { await chatApi.send(active, t); await load(active); } catch (er) { toast.error(errMsg(er)); setText(t); }
+    e.preventDefault(); if ((!text.trim() && !files.length) || sending) return;
+    const t = text, fl = files; setText(""); setFiles([]); setSending(true);
+    try { await chatApi.send(active, t, fl); await load(active); } catch (er) { toast.error(errMsg(er)); setText(t); setFiles(fl); } finally { setSending(false); }
   };
   const unreadTotal = list?.totalUnread || 0;
 
   return (
-    <Card className="grid h-[calc(100vh-8rem)] min-h-[520px] grid-cols-1 overflow-hidden p-0 md:grid-cols-[340px_1fr]">
-      <div className={cn("flex flex-col border-r border-slate-100", active && "hidden md:flex")}>
-        <div className="p-4"><div className="mb-3 flex items-center gap-2"><h1 className="text-2xl font-extrabold">Messages</h1>{unreadTotal > 0 && <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-600 text-xs font-bold text-white">{unreadTotal}</span>}</div>
-          <div className="flex items-center gap-2 rounded-xl border border-slate-200 px-3"><Search className="h-4 w-4 text-ink-mute" /><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search conversations…" className="w-full bg-transparent py-2 text-sm outline-none" /></div>
-          <PillTabs className="mt-3" value={filter} onChange={setFilter} items={[{ key: "all", label: "All" }, { key: "unread", label: "Unread", count: unreadTotal }, { key: "archived", label: "Archived" }]} /></div>
-        <div className="flex-1 overflow-y-auto">
+    <Card className="chat">
+      <div className={cn("chat__list", active && "is-hidden-mobile")}>
+        <div className="chat__list-head"><div className="chat__title"><h1>Messages</h1>{unreadTotal > 0 && <span className="count-dot">{unreadTotal}</span>}</div>
+          <div className="searchbox searchbox--flat"><Search size={16} /><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search conversations…" /></div>
+          <PillTabs className="chat__filters" value={filter} onChange={setFilter} items={[{ key: "all", label: "All" }, { key: "unread", label: "Unread", count: unreadTotal }, { key: "archived", label: "Archived" }]} /></div>
+        <div className="chat__convs">
           {list?.data?.map((c: any) => (
-            <button key={c._id} onClick={() => setSp({ c: c._id })} className={cn("flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-brand-50/60", active === c._id && "bg-brand-50")}>
+            <button type="button" key={c._id} onClick={() => setSp({ c: c._id })} className={cn("chat__conv", active === c._id && "is-active")}>
               <Avatar src={c.with?.avatar} name={c.with?.fullName} size={46} />
-              <div className="min-w-0 flex-1"><div className="flex items-center justify-between gap-2"><b className="truncate">{c.with?.fullName}</b><span className="shrink-0 text-xs text-ink-mute">{c.lastMessage?.at && shortTime(c.lastMessage.at)}</span></div>
-                <div className="flex items-center justify-between gap-2"><span className="truncate text-sm text-ink-soft">{c.lastMessage?.text || "No messages yet"}</span>{c.unread > 0 && <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-brand-600 px-1 text-xs font-bold text-white">{c.unread}</span>}</div></div>
+              <div className="chat__conv-main"><div className="chat__conv-top"><b>{c.with?.fullName}</b><span className="ui-muted">{c.lastMessage?.at && shortTime(c.lastMessage.at)}</span></div>
+                <div className="chat__conv-top"><span className="ui-muted-soft chat__conv-text">{c.lastMessage?.text || "No messages yet"}</span>{c.unread > 0 && <span className="count-dot">{c.unread}</span>}</div></div>
             </button>))}
-          {list && !list.data.length && <p className="p-8 text-center text-sm text-ink-soft">No conversations</p>}
+          {list && !list.data.length && <p className="ui-nodata">No conversations</p>}
         </div>
       </div>
-      <div className={cn("flex min-h-0 flex-col", !active && "hidden md:flex")}>
-        {!active ? <div className="m-auto"><EmptyState title="Select a conversation" text="Choose a chat from the left or message someone from their profile." /></div> : !peer ? <PageLoader /> : (<>
-          <div className="flex items-center gap-3 border-b border-slate-100 p-4"><button className="md:hidden" onClick={() => setSp({})} aria-label="Back"><ArrowLeft className="h-5 w-5" /></button><Avatar src={peer.avatar} name={peer.fullName} size={46} />
-            <div className="flex-1"><b className="text-lg">{peer.fullName}</b><div className="text-sm text-ink-soft">{peer.headline || (peer.role === "employer" ? "Employer" : "Job Seeker")}</div></div>
-            <button onClick={async () => { await chatApi.archive(active, filter !== "archived"); toast.success(filter === "archived" ? "Restored" : "Archived"); setSp({}); reload(); }} className="rounded-full p-2 hover:bg-slate-100" aria-label="Archive"><Archive className="h-5 w-5" /></button></div>
-          <div className="flex-1 space-y-3 overflow-y-auto bg-slate-50/50 p-5">
+      <div className={cn("chat__thread", !active && "is-hidden-mobile")}>
+        {!active ? <div className="chat__placeholder"><EmptyState title="Select a conversation" text="Choose a chat from the left or message someone from their profile." /></div> : !peer ? <PageLoader /> : (<>
+          <div className="chat__head"><button type="button" className="chat__back" onClick={() => setSp({})} aria-label="Back"><ArrowLeft size={20} /></button><Avatar src={peer.avatar} name={peer.fullName} size={46} />
+            <div className="chat__peer"><b>{peer.fullName}</b><div className="ui-muted-soft">{peer.headline || (peer.role === "employer" ? "Employer" : "Job Seeker")}</div></div>
+            <button type="button" onClick={async () => { await chatApi.archive(active, filter !== "archived"); toast.success(filter === "archived" ? "Restored" : "Archived"); setSp({}); reload(); }} className="ui-icon-btn" aria-label="Archive"><Archive size={20} /></button></div>
+          <div className="chat__msgs">
+            {!msgs.length && <NoData text="No messages yet. Say hello!" />}
             {msgs.map((m, i) => { const mine = m.sender === user?._id; const newDay = i === 0 || new Date(msgs[i - 1].createdAt).toDateString() !== new Date(m.createdAt).toDateString();
-              return (<div key={m._id}>{newDay && <div className="my-3 text-center"><span className="rounded-full bg-white px-4 py-1 text-xs text-ink-soft shadow-sm">{formatDate(m.createdAt)}</span></div>}
-                <div className={cn("flex", mine ? "justify-end" : "justify-start")}><div className={cn("max-w-[75%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-sm", mine ? "bg-brand-100" : "bg-white shadow-sm")}>{m.text}<div className="mt-1 text-right text-[11px] text-ink-mute">{new Date(m.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}{mine && (m.readBy?.length > 1 ? " ✓✓" : " ✓")}</div></div></div></div>); })}
+              return (<div key={m._id}>{newDay && <div className="chat__day"><span>{formatDate(m.createdAt)}</span></div>}
+                <div className={cn("chat__row", mine && "is-mine")}><div className={cn("chat__bubble", mine && "is-mine")}>{m.text}
+                  {m.attachments?.length > 0 && <div className="chat__files">{m.attachments.map((a: any, k: number) => isImage(a.name) ? (
+                    <a key={k} href={assetUrl(a.url)} target="_blank" rel="noreferrer noopener" className="chat__img"><img src={assetUrl(a.url)} alt={a.name} /></a>
+                  ) : (
+                    <a key={k} href={assetUrl(a.url)} target="_blank" rel="noreferrer noopener" download={a.name} className="chat__file"><FileText size={18} /><span><b>{a.name}</b>{a.size ? <small>{sizeLabel(a.size)}</small> : null}</span></a>
+                  ))}</div>}
+                  <div className="chat__time">{new Date(m.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}{mine && (m.readBy?.length > 1 ? " ✓✓" : " ✓")}</div></div></div></div>); })}
             <div ref={bottom} />
           </div>
-          <form onSubmit={send} className="flex items-center gap-2 border-t border-slate-100 p-3"><button type="button" className="rounded-full p-2 text-ink-soft hover:bg-slate-100" aria-label="Attach" onClick={() => toast("Attachments coming soon")}><Paperclip className="h-5 w-5" /></button>
-            <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Type a message…" maxLength={4000} className="flex-1 rounded-full border border-slate-200 px-4 py-2.5 text-sm outline-none focus:border-brand-500" /><Smile className="h-5 w-5 text-ink-mute" />
-            <button className="gradient-green flex h-11 w-11 items-center justify-center rounded-full text-white" aria-label="Send"><Send className="h-5 w-5" /></button></form>
+          {files.length > 0 && <ul className="chat__pending">{files.map((f, i) => <li key={i}><FileText size={16} /><span>{f.name} <small>{sizeLabel(f.size)}</small></span><button type="button" aria-label="Remove" onClick={() => setFiles(files.filter((_, j) => j !== i))}><X size={14} /></button></li>)}</ul>}
+          <form onSubmit={send} className="chat__form"><button type="button" className="ui-icon-btn" aria-label="Attach files" title="Attach files" onClick={() => fileRef.current?.click()}><Paperclip size={20} /></button>
+            <input ref={fileRef} type="file" hidden multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.jpg,.jpeg,.png,.webp" onChange={(e) => { pick(e.target.files); e.target.value = ""; }} />
+            <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Type a message…" maxLength={4000} /><Smile size={20} className="ui-muted" />
+            <button className="chat__send" aria-label="Send" disabled={sending}><Send size={20} /></button></form>
         </>)}
       </div>
     </Card>

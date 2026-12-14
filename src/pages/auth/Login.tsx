@@ -9,9 +9,9 @@ import { errMsg } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 const Social = () => (
-  <div className="mt-5">
-    <div className="mb-3 flex items-center gap-3 text-xs text-ink-mute"><span className="h-px flex-1 bg-slate-200" />or continue with<span className="h-px flex-1 bg-slate-200" /></div>
-    <div className="grid grid-cols-3 gap-3">{["Google", "LinkedIn", "Apple"].map((p) => <button key={p} type="button" onClick={() => toast("Social login needs provider credentials – see backend README")} className="rounded-xl border border-slate-200 py-2.5 text-sm font-semibold hover:bg-slate-50">{p}</button>)}</div>
+  <div className="social">
+    <div className="social__divider"><span />or continue with<span /></div>
+    <div className="social__grid">{["Google", "LinkedIn", "Apple"].map((p) => <button key={p} type="button" onClick={() => toast("Social login needs provider credentials – see backend README")} className="social__btn">{p}</button>)}</div>
   </div>
 );
 
@@ -60,31 +60,31 @@ const Login = () => {
   };
 
   return (
-    <Card className="p-7">
-      <PillTabs className="mb-6 rounded-full bg-slate-100 p-1 [&>button]:flex-1" value={tab} onChange={(k) => { setTab(k); setMode("password"); setOtpSent(false); }} items={[{ key: "login", label: "Log In" }, { key: "signup", label: "Sign Up" }]} />
+    <Card className="auth-card">
+      <PillTabs className="ui-pilltabs--segmented auth-card__tabs" value={tab} onChange={(k) => { setTab(k); setMode("password"); setOtpSent(false); }} items={[{ key: "login", label: "Log In" }, { key: "signup", label: "Sign Up" }]} />
       {mode === "2fa" ? (
-        <form onSubmit={verify} className="space-y-4"><h2 className="text-xl font-extrabold">Two-factor verification</h2><p className="text-sm text-ink-soft">Enter the 6-digit code we emailed you.</p>
-          <Input value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))} inputMode="numeric" placeholder="123456" className="text-center text-2xl tracking-[0.5em]" required /><Button full size="lg" loading={busy}>Verify & Log In</Button></form>
+        <form onSubmit={verify} className="form-stack"><h2 className="auth-card__sub">Two-factor verification</h2><p className="auth-card__text">Enter the 6-digit code we emailed you.</p>
+          <Input value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))} inputMode="numeric" placeholder="123456" className="otp-input" required /><Button full size="lg" loading={busy}>Verify & Log In</Button></form>
       ) : mode === "otp" && tab === "login" ? (
-        <div className="space-y-4">
-          <h2 className="text-xl font-extrabold">Log in with OTP</h2>
-          <div className="grid grid-cols-3 gap-2">{METHODS.map((m) => <button key={m.key} onClick={() => setMethod(m.key)} className={cn("flex flex-col items-center gap-1 rounded-xl border p-3 text-xs font-semibold", method === m.key ? "border-brand-500 bg-brand-50 text-brand-700" : "border-slate-200")}><m.icon className="h-5 w-5" />{m.label}</button>)}</div>
-          <Input label="Email or phone" icon={<Phone className="h-4 w-4" />} value={f.identifier} onChange={(e) => set("identifier", e.target.value)} placeholder="you@example.com or +91…" />
+        <div className="form-stack">
+          <h2 className="auth-card__sub">Log in with OTP</h2>
+          <div className="method-grid">{METHODS.map((m) => <button key={m.key} onClick={() => setMethod(m.key)} className={cn("choice-tile choice-tile--stack", method === m.key && "is-active")}><m.icon size={20} />{m.label}</button>)}</div>
+          <Input label="Email or phone" icon={<Phone size={16} />} value={f.identifier} onChange={(e) => set("identifier", e.target.value)} placeholder="you@example.com or +91…" />
           {!otpSent ? <Button full size="lg" loading={busy} onClick={sendOtp}>Send OTP</Button> : (
-            <form onSubmit={verify} className="space-y-3"><Input label="6-digit code" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))} inputMode="numeric" required /><Button full size="lg" loading={busy}>Verify & Log In</Button><button type="button" onClick={sendOtp} className="w-full text-center text-sm font-semibold text-brand-700">Resend code</button></form>
+            <form onSubmit={verify} className="form-stack form-stack--tight"><Input label="6-digit code" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))} inputMode="numeric" required /><Button full size="lg" loading={busy}>Verify & Log In</Button><button type="button" onClick={sendOtp} className="link-btn link-btn--center">Resend code</button></form>
           )}
-          <button onClick={() => { setMode("password"); setOtpSent(false); }} className="w-full text-center text-sm text-ink-soft">Use password instead</button>
+          <button onClick={() => { setMode("password"); setOtpSent(false); }} className="link-btn link-btn--center link-btn--muted">Use password instead</button>
         </div>
       ) : (
-        <form onSubmit={submitPassword} className="space-y-4">
+        <form onSubmit={submitPassword} className="form-stack">
           {tab === "signup" ? (<>
-            <div className="grid grid-cols-2 gap-3">{(["seeker", "employer"] as const).map((r) => <button type="button" key={r} onClick={() => set("role", r)} className={cn("rounded-xl border p-3 text-sm font-bold", f.role === r ? "border-brand-500 bg-brand-50 text-brand-700" : "border-slate-200")}>{r === "seeker" ? "I want work" : "I want to hire"}</button>)}</div>
+            <div className="grid-2 grid-2--tight">{(["seeker", "employer"] as const).map((r) => <button type="button" key={r} onClick={() => set("role", r)} className={cn("choice-tile", f.role === r && "is-active")}>{r === "seeker" ? "I want work" : "I want to hire"}</button>)}</div>
             <Input label="Full name" required value={f.fullName} onChange={(e) => set("fullName", e.target.value)} />
             <Input label="Email" type="email" required value={f.email} onChange={(e) => set("email", e.target.value)} />
             <Input label="Phone (optional)" value={f.phone} onChange={(e) => set("phone", e.target.value)} placeholder="+91 98765 43210" />
           </>) : <Input label="Email or phone" required value={f.identifier} onChange={(e) => set("identifier", e.target.value)} placeholder="Enter your email or phone" />}
           <PasswordInput required minLength={tab === "signup" ? 8 : 1} value={f.password} onChange={(e) => set("password", e.target.value)} placeholder={tab === "signup" ? "At least 8 characters" : "Enter your password"} />
-          {tab === "login" && <div className="flex items-center justify-between text-sm"><button type="button" onClick={() => setMode("otp")} className="font-semibold text-brand-700">Login with OTP</button><Link to="/forgot-password" className="font-semibold text-brand-700">Forgot Password?</Link></div>}
+          {tab === "login" && <div className="auth-card__links"><button type="button" onClick={() => setMode("otp")} className="link-btn">Login with OTP</button><Link to="/forgot-password" className="link-btn">Forgot Password?</Link></div>}
           <Button full size="lg" loading={busy}>{tab === "login" ? "Log In" : "Create Account"}</Button>
           <Social />
         </form>

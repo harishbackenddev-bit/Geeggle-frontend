@@ -12,13 +12,13 @@ export const TagInput = ({ label, value, onChange, placeholder = "Type a skill a
   };
   return (
     <Field label={label} required={required}>
-      <div className="flex flex-wrap gap-2 rounded-xl border border-slate-200 bg-white p-2.5 focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-100">
+      <div className="ui-taginput">
         {value.map((t) => (
-          <span key={t} className="inline-flex items-center gap-1 rounded-full bg-brand-100 px-3 py-1 text-xs font-semibold text-brand-800">
-            {t}<button type="button" onClick={() => onChange(value.filter((x) => x !== t))}><X className="h-3 w-3" /></button>
+          <span key={t} className="ui-taginput__chip">
+            {t}<button type="button" aria-label={`Remove ${t}`} onClick={() => onChange(value.filter((x) => x !== t))}><X size={12} /></button>
           </span>
         ))}
-        <input value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onKey} onBlur={add} placeholder={value.length ? "" : placeholder} className="min-w-[8rem] flex-1 bg-transparent px-1 text-sm outline-none" />
+        <input value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onKey} onBlur={add} placeholder={value.length ? "" : placeholder} />
       </div>
     </Field>
   );

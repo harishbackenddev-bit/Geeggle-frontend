@@ -6,12 +6,12 @@ export const Pagination = ({ page, pages, onChange }: { page: number; pages: num
   const nums: (number | "…")[] = [];
   for (let i = 1; i <= pages; i++) if (i <= 5 || i === pages || Math.abs(i - page) <= 1) nums.push(i); else if (nums[nums.length - 1] !== "…") nums.push("…");
   return (
-    <div className="flex items-center justify-center gap-2 py-6">
-      <button disabled={page === 1} onClick={() => onChange(page - 1)} className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 disabled:opacity-40"><ChevronLeft className="h-4 w-4" /></button>
-      {nums.map((n, i) => n === "…" ? <span key={i} className="px-1 text-ink-mute">…</span> : (
-        <button key={i} onClick={() => onChange(n)} className={cn("h-9 w-9 rounded-lg text-sm font-semibold", n === page ? "gradient-green text-white" : "hover:bg-slate-100")}>{n}</button>
+    <div className="ui-pagination">
+      <button disabled={page === 1} onClick={() => onChange(page - 1)} className="ui-pagination__btn" aria-label="Previous"><ChevronLeft size={16} /></button>
+      {nums.map((n, i) => n === "…" ? <span key={i} className="ui-pagination__gap">…</span> : (
+        <button key={i} onClick={() => onChange(n)} className={cn("ui-pagination__num", n === page && "is-active")}>{n}</button>
       ))}
-      <button disabled={page === pages} onClick={() => onChange(page + 1)} className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 disabled:opacity-40"><ChevronRight className="h-4 w-4" /></button>
+      <button disabled={page === pages} onClick={() => onChange(page + 1)} className="ui-pagination__btn" aria-label="Next"><ChevronRight size={16} /></button>
     </div>
   );
 };

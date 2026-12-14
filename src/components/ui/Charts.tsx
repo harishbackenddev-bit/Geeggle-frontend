@@ -8,8 +8,8 @@ export const Donut = ({ slices, total, label, size = 130, stroke = 16 }: { slice
   const r = (size - stroke) / 2, c = 2 * Math.PI * r;
   let offset = 0;
   return (
-    <div className="relative shrink-0" style={{ width: size, height: size }}>
-      <svg width={size} height={size} className="-rotate-90">
+    <div className="ui-donut" style={{ width: size, height: size }}>
+      <svg width={size} height={size} style={{ transform: "rotate(-90deg)" }}>
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#f1f5f9" strokeWidth={stroke} />
         {sum > 0 && slices.map((s) => {
           const len = (s.value / sum) * c;
@@ -18,22 +18,22 @@ export const Donut = ({ slices, total, label, size = 130, stroke = 16 }: { slice
           return el;
         })}
       </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-3xl font-extrabold leading-none">{total ?? sum}</span>
-        <span className="mt-1 text-xs text-ink-soft">{label}</span>
+      <div className="ui-donut__center">
+        <span className="ui-donut__value">{total ?? sum}</span>
+        <span className="ui-donut__label">{label}</span>
       </div>
     </div>
   );
 };
 
 export const Legend = ({ slices }: { slices: Slice[] }) => (
-  <ul className="space-y-2 text-sm">
+  <ul className="ui-legend">
     {slices.map((s) => (
-      <li key={s.label} className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-sm" style={{ background: s.color }} /><span className="flex-1">{s.label}</span><b>{s.value}</b></li>
+      <li key={s.label}><span className="ui-legend__dot" style={{ background: s.color }} /><span className="ui-legend__label">{s.label}</span><b>{s.value}</b></li>
     ))}
   </ul>
 );
 
 export const DonutWithLegend = ({ slices, label, total }: { slices: Slice[]; label: string; total?: number }): ReactNode => (
-  <div className="flex items-center gap-6"><Donut slices={slices} label={label} total={total} /><div className="flex-1"><Legend slices={slices} /></div></div>
+  <div className="ui-donut-row"><Donut slices={slices} label={label} total={total} /><div className="ui-donut-row__legend"><Legend slices={slices} /></div></div>
 );

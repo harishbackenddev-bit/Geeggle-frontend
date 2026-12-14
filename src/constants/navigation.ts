@@ -5,12 +5,20 @@ import type { LucideIcon } from "lucide-react";
 
 export interface NavItem { label: string; to: string; icon: LucideIcon; badgeKey?: string }
 
+// export const PUBLIC_NAV = [
+//   { label: "Find Jobs", to: "/jobs" },
+//   { label: "Find Talent", to: "/talent" },
+//   { label: "Post a Job", to: "/employer/post-job" },
+//   { label: "How It Works", to: "/how-it-works" },
+//   { label: "Pricing", to: "/pricing" },
+// ];
+
 export const PUBLIC_NAV = [
-  { label: "Find Jobs", to: "/jobs" },
-  { label: "Find Talent", to: "/talent" },
-  { label: "Post a Job", to: "/employer/post-job" },
-  { label: "How It Works", to: "/how-it-works" },
-  { label: "Pricing", to: "/pricing" },
+  { label: "Find Jobs", to: "/" },
+  { label: "Find Talent", to: "/" },
+  { label: "Post a Job", to: "/" },
+  { label: "How It Works", to: "/" },
+  { label: "Pricing", to: "/" },
 ];
 
 export const SEEKER_SIDEBAR: NavItem[] = [

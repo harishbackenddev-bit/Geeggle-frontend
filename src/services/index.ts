@@ -80,13 +80,19 @@ export const chatApi = {
   conversations: (q: Record<string, any>) => api.get(`/conversations?${qs(q)}`),
   start: (b: any) => api.post("/conversations", b),
   messages: (id: string) => api.get(`/conversations/${id}/messages`),
-  send: (id: string, text: string) => api.post(`/conversations/${id}/messages`, { text }),
+  send: (id: string, text: string, files: File[] = []) => {
+    const fd = new FormData();
+    fd.append("text", text);
+    files.forEach((f) => fd.append("files", f));
+    return api.post(`/conversations/${id}/messages`, fd);
+  },
   archive: (id: string, archived: boolean) => api.patch(`/conversations/${id}/archive`, { archived }),
 };
 
 export const websiteApi = {
   categories: () => api.get("/website/categories"),
   stats: () => api.get("/website/stats"),
+  locations: () => api.get("/website/locations"),
   faqs: (q: Record<string, any>) => api.get(`/website/faqs?${qs(q)}`),
   contact: (b: any) => api.post("/website/contact", b),
 };

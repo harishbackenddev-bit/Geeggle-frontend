@@ -3,18 +3,16 @@ import { cn } from "@/lib/utils";
 
 /** Wizard stepper (Profile Setup 4 steps, Post a Job 3 steps) */
 export const Stepper = ({ steps, current }: { steps: string[]; current: number }) => (
-  <ol className="flex items-center">
+  <ol className="ui-stepper">
     {steps.map((s, i) => {
       const done = i < current, active = i === current;
       return (
-        <li key={s} className="flex flex-1 items-center last:flex-none">
-          <div className="flex items-center gap-2.5">
-            <span className={cn("flex h-9 w-9 items-center justify-center rounded-full border-2 text-sm font-bold", done ? "border-brand-600 bg-brand-600 text-white" : active ? "border-brand-600 bg-white text-brand-700" : "border-slate-200 bg-white text-ink-mute")}>
-              {done ? <Check className="h-4 w-4" /> : i + 1}
-            </span>
-            <span className={cn("hidden text-sm font-semibold sm:block", active || done ? "text-ink" : "text-ink-mute")}>{s}</span>
+        <li key={s} className="ui-stepper__item">
+          <div className="ui-stepper__node">
+            <span className={cn("ui-stepper__dot", done && "is-done", active && "is-active")}>{done ? <Check size={16} /> : i + 1}</span>
+            <span className={cn("ui-stepper__label", (active || done) && "is-on")}>{s}</span>
           </div>
-          {i < steps.length - 1 && <span className={cn("mx-3 h-0.5 flex-1 rounded", done ? "bg-brand-600" : "bg-slate-200")} />}
+          {i < steps.length - 1 && <span className={cn("ui-stepper__line", done && "is-done")} />}
         </li>
       );
     })}
@@ -24,20 +22,18 @@ export const Stepper = ({ steps, current }: { steps: string[]; current: number }
 export type TrackState = "done" | "current" | "pending" | "failed";
 /** Horizontal status tracker (Applied → In Review → Interview → Offered) */
 export const StatusTracker = ({ steps }: { steps: { label: string; state: TrackState }[] }) => (
-  <div className="flex items-start">
+  <div className="ui-tracker">
     {steps.map((s, i) => (
-      <div key={s.label} className="flex items-start">
-        <div className="flex w-16 flex-col items-center gap-1">
-          <span className={cn("flex h-6 w-6 items-center justify-center rounded-full border-2",
-            s.state === "done" && "border-brand-600 bg-brand-600 text-white", s.state === "current" && "border-brand-600 bg-white",
-            s.state === "pending" && "border-slate-200 bg-slate-200", s.state === "failed" && "border-red-500 bg-white text-red-500")}>
-            {s.state === "done" && <Check className="h-3.5 w-3.5" />}
-            {s.state === "current" && <span className="h-2.5 w-2.5 rounded-full bg-brand-600" />}
-            {s.state === "failed" && <X className="h-3.5 w-3.5" />}
+      <div key={s.label} className="ui-tracker__step">
+        <div className="ui-tracker__node">
+          <span className={cn("ui-tracker__dot", `is-${s.state}`)}>
+            {s.state === "done" && <Check size={14} />}
+            {s.state === "current" && <span className="ui-tracker__core" />}
+            {s.state === "failed" && <X size={14} />}
           </span>
-          <span className="text-[11px] text-ink-soft">{s.label}</span>
+          <span className="ui-tracker__label">{s.label}</span>
         </div>
-        {i < steps.length - 1 && <span className={cn("mt-3 h-0.5 w-5", s.state === "done" ? "bg-brand-600" : "bg-slate-200")} />}
+        {i < steps.length - 1 && <span className={cn("ui-tracker__line", s.state === "done" && "is-done")} />}
       </div>
     ))}
   </div>

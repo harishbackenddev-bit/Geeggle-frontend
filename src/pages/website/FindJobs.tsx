@@ -2,12 +2,11 @@ import { FormEvent, useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { SaveButton } from "@/components/cards";
 import { CATEGORIES, EXPERIENCE_LEVELS, JOB_TYPES, WORK_MODES } from "@/constants";
-import { useFetch } from "@/hooks/useFetch";
+import { useFetch, useLocations } from "@/hooks/useFetch";
 import { jobsApi } from "@/services";
 import { cn, formatBudget, timeAgo } from "@/lib/utils";
 
 const toggle = (arr: string[], v: string) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
-const LOCATIONS = ["Mohali", "Chandigarh", "Delhi", "Mumbai", "Bangalore", "Remote"];
 
 /** Checkbox group in the designer's markup (.filter-group). "All" checkbox is checked when nothing is selected. */
 const Group = ({ title, options, facets, value, onChange, allLabel, open = true }: { title: string; options: string[]; facets?: Record<string, number>; value: string[]; onChange: (v: string[]) => void; allLabel: string; open?: boolean }) => {
@@ -26,6 +25,7 @@ const Group = ({ title, options, facets, value, onChange, allLabel, open = true 
 };
 
 const FindJobs = () => {
+  const locations = useLocations();
   const [sp] = useSearchParams();
   const [kw, setKw] = useState(sp.get("keywords") || "");
   const [loc, setLoc] = useState(sp.get("location") || "");
@@ -78,7 +78,7 @@ const FindJobs = () => {
           <form className="jobs-search" onSubmit={submit}>
             <div className="search-input"><span className="search-symbol">⌕</span><input type="text" value={kw} onChange={(e) => setKw(e.target.value)} placeholder="Job title, skills or keywords" /></div>
             <div className="search-select"><span>♧</span>
-              <select value={loc} onChange={(e) => setLoc(e.target.value)}><option value="">All Locations</option>{LOCATIONS.map((l) => <option key={l}>{l}</option>)}</select></div>
+              <select value={loc} onChange={(e) => setLoc(e.target.value)}><option value="">All Locations</option>{locations.map((l) => <option key={l}>{l}</option>)}</select></div>
             <div className="search-select"><span>▣</span>
               <select value={typeSel} onChange={(e) => setTypeSel(e.target.value)}><option value="">All Job Types</option>{JOB_TYPES.map((t) => <option key={t}>{t}</option>)}</select></div>
             <button type="submit" className="search-btn">Search</button>
