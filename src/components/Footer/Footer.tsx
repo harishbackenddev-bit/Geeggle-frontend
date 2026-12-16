@@ -56,7 +56,7 @@ const Footer = () => (
             <Link to="/" className="logo"><img src="/assets/images/geeggle-logo.webp" alt="Geeggle" /></Link>
             <p>Jobs, gigs and talent — all in one place.</p>
             <div className="social-links">
-              <a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="YouTube">▶</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="X">𝕏</a>
+              <a href="#" aria-label="LinkedIn"><img src="./assets/images/linkedin.webp"></img></a><a href="#" aria-label="Instagram"><img src="./assets/images/threads.webp"></img></a><a href="#" aria-label="YouTube"><img src="./assets/images/youtube.webp"></img></a><a href="#" aria-label="Facebook"><img src="./assets/images/facebook.webp"></img></a><a href="#" aria-label="X"><img src="./assets/images/twitter.webp"></img></a>
             </div>
           </div>
           {COLS.map((c) => (

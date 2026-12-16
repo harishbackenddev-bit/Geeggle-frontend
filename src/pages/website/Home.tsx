@@ -43,7 +43,7 @@ const Home = () => {
 
             <div className="hero-buttons">
               <Link to="/" className="btn btn-green">Find Work <img src={`${IMG}/right.webp`} alt="" /></Link>
-              <Link to="/" className="btn btn-outline">Hire Talent <img src={`${IMG}/right.webp`} alt="" /></Link>
+              <Link to="/" className="btn btn-outline">Hire Talent <img src={`${IMG}/outline_img.webp`} alt="" /></Link>
             </div>
           </div>
 
@@ -68,7 +68,7 @@ const Home = () => {
               <input type="search" value={kw} onChange={(e) => setKw(e.target.value)} placeholder="Search for jobs, gigs or talent (e.g. designer, electrician, writer)" />
             </div>
             <div className="search-field location-field">
-              <span className="search-icon">♧</span>
+              <span className="search-icon"><img src="./assets/images/location.webp"></img></span>
               <select value={loc} onChange={(e) => setLoc(e.target.value)} className="search-select-plain">
                 <option value="">All Locations</option>{locations.map((l) => <option key={l}>{l}</option>)}
               </select>
@@ -95,7 +95,7 @@ const Home = () => {
 
       <section>
         <div className="container categories">
-          <div className="section-heading"><h2>Explore by Category</h2><Link to="/" className="view-all">View All Categories →</Link></div>
+          <div className="section-heading"><h2>Explore by Category</h2><Link to="/" className="view-all">View All Categories<img src="./assets/images/outline_img.webp"></img></Link></div>
           <div className="category-grid">
             {CATEGORY_CARDS.map(([img, a, b, name]) => (
               <Link key={img} to={`/`} className="category-card">
@@ -155,7 +155,7 @@ const Home = () => {
           <div className="market-card">
             <div className="section-heading">
               <h2>Latest Jobs & Gigs</h2>
-              <Link to="/" className="view-all">View All Jobs →</Link>
+              <Link to="/" className="view-all">View All Jobs <img src="./assets/images/outline_img.webp"></img></Link>
             </div>
 
             {realJobs.length ? realJobs.map((j) => (
@@ -170,7 +170,7 @@ const Home = () => {
                 <span className="price-tag">{formatBudget(j)}</span>
                 <span className="bookmark">
                   <SaveButton plain kind="job" id={j._id} saved={j.saved} className="gg-save">
-                    <img src={`${IMG}/user_main.webp`} alt="" />
+                    <img src={`${IMG}/save.webp`} alt="" />
                   </SaveButton>
                 </span>
               </div>
@@ -180,7 +180,7 @@ const Home = () => {
           <div className="market-card">
             <div className="section-heading">
               <h2>Featured Talent</h2>
-              <Link to="/" className="view-all">View All Talent →</Link>
+              <Link to="/" className="view-all">View All Talent <img src="./assets/images/outline_img.webp"></img></Link>
             </div>
 
             {realTalent.length ? realTalent.map((t) => (
@@ -226,7 +226,7 @@ const Home = () => {
             <div className="cta-content">
               <p>Join Geeggle today and find the right people for any work, anywhere.</p>
               {/* <Link to="/login?tab=signup">Sign Up Free →</Link> */}
-              <Link to="/">Sign Up Free →</Link>
+              <Link to="/">Sign Up Free <img src="/assets/images/right.webp" alt=""></img></Link>
             </div>
           </div>
         </div>
