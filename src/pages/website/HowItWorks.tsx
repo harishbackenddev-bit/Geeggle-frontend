@@ -10,7 +10,7 @@ const HowItWorks = () => (
           <h1>How <span className="ui-accent">Geeggle</span> Works</h1><p>A simple and transparent platform to find work, hire talent and get things done.</p>
         </div>
         <img src="/assets/images/how-geegle-works.webp" alt="how-geegle-works-banner" />
-        </div>
+      </div>
     </section>
     <div className="container page-body">
       <div className="how-block how-block--green">

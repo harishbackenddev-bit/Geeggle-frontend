@@ -13,12 +13,6 @@
   font-size: 20px;
 }
 
-.gg-site .site-header {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-}
-
 .gg-site .logo {
   color: inherit;
 }

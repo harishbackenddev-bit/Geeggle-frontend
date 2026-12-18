@@ -53,6 +53,10 @@
     line-height: var(--line-height-base);
     color: var(--black);
     background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+
 }
 
 .gg-site h1 {
@@ -106,7 +110,9 @@
     text-decoration: none;
     color: inherit;
 }
-
+.gg-site .main-nav a:hover {
+    color: var(--g600);
+}
 .gg-site button {
     font-family: inherit;
     cursor: pointer;
@@ -179,7 +185,7 @@
     align-items: center;
     gap: 34px;
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .gg-site .header-actions {
@@ -1484,32 +1490,24 @@ html.js-motion .gg-site .gg-reveal.is-visible {
         justify-content: center;
     }
 
-    h1,
-    h1 *,
-    h1 span {
-        font-size: var(--font-size-h1) !important;
+    h1 {
+        font-size: var(--font-size-h1);
     }
 
-    h2,
-    h2 *,
-    h2 span {
-        font-size: var(--font-size-h2) !important;
+    h2 {
+        font-size: var(--font-size-h2);
     }
 
-    h3,
-    h3 *,
-    h3 span {
-        font-size: var(--font-size-h3) !important;
+    h3 {
+        font-size: var(--font-size-h3);
     }
 
-    h4,
-    h4 *,
-    h4 span {
-        font-size: var(--font-size-h4) !important;
+    h4 {
+        font-size: var(--font-size-h4);
     }
 
     p {
-        font-size: var(--font-size-p) !important;
+        font-size: var(--font-size-p);
     }
 
     .jobs-page .container {
