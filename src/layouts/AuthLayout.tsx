@@ -1,13 +1,11 @@
-import { Outlet, Link } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 import { Logo } from "@/components/ui";
 
 const AuthLayout = () => (
   <div className="auth-layout">
     <div className="auth-layout__content">
-      <Link to="/" className="btn btn-green">
-        <img src="/assets/images/geeggle-logo.webp" alt="Join Geeggle" className="auth-layout__logo" />
-      </Link>
-      <h1>Join <span className="highlight">Geeggle</span></h1>
+      <a href="/"><img src="/assets/images/geeggle-logo.webp" alt="Join Geeggle" className="auth-layout__logo" /></a>
+      <h1>Explore <span className="highlight">Possibilities</span></h1>
       <p className="auth-layout__contentpara">Find great work, hire skilled talent, and grow your business - all in one place.</p>
       <img src="/assets/images/login-page-image.webp" alt="Join Geeggle" className="auth-layout__image" />
       <ul className="auth-layout__features">

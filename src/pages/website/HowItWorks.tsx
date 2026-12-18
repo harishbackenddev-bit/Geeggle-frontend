@@ -4,8 +4,13 @@ import { Badge } from "@/components/ui";
 
 const HowItWorks = () => (
   <>
-    <section className="page-hero">
-      <div className="container"><h1>How <span className="ui-accent">Geeggle</span> Works</h1><p>A simple and transparent platform to find work, hire talent and get things done.</p></div>
+    <section className="page-hero hero-padding-0">
+      <div className="container hero-container">
+        <div className="hero-content">
+          <h1>How <span className="ui-accent">Geeggle</span> Works</h1><p>A simple and transparent platform to find work, hire talent and get things done.</p>
+        </div>
+        <img src="/assets/images/how-geegle-works.webp" alt="how-geegle-works-banner" />
+        </div>
     </section>
     <div className="container page-body">
       <div className="how-block how-block--green">

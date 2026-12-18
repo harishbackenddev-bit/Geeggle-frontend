@@ -110,7 +110,7 @@ export const TrustStrip = ({ items = TRUST_ITEMS.slice(0, 4) }: { items?: typeof
     <div className="trust__grid">
       {items.map((t) => (
         <div key={t.title} className="trust__item">
-          <t.icon size={28} />
+          <t.icon size={40} />
           <div><div className="trust__title">{t.title}</div><div className="trust__text">{t.text}</div></div>
         </div>
       ))}

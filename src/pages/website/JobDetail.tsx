@@ -72,9 +72,14 @@ const JobDetail = () => {
 
         <aside className="stack">
           <div className="ui-card apply-card">
-            <div className="apply-card__head"><h3>Apply for this Job</h3><p>Send your application and get noticed by the employer.</p></div>
+            <div className="apply-card__head">
+              <div>
+                <h3>Apply for this Job</h3><p>Send your application and get noticed by the employer.</p>
+              </div>
+              <img src="/assets/images/apply-job-img.webp" alt="Apply for this Job" />
+            </div>
             <div className="apply-card__body">
-              <Button full size="lg" onClick={apply} disabled={job.applied}>{job.applied ? "Already Applied" : <>Apply Now <ArrowRight size={16} /></>}</Button>
+              <Button className="apply__btn" full size="lg" onClick={apply} disabled={job.applied}>{job.applied ? "Already Applied" : <>Apply Now <ArrowRight size={16} /></>}</Button>
               <Button full variant="ghost" className="ui-btn--bordered apply-card__save" onClick={toggleSave}><Bookmark size={16} className={cn(job.saved && "is-filled")} />{job.saved ? "Saved" : "Save Job"}</Button>
               <div className="apply-card__stats">
                 <IconStat icon={<Briefcase />} label="Job Type" value={job.jobType} />

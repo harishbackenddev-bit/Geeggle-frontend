@@ -112,7 +112,7 @@ table {
   width: 100%;
   max-width: 1600px;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 16px20px;
 }
 
 @media (min-width: 640px) {
@@ -126,6 +126,8 @@ table {
   flex-direction: column;
   gap: 20px;
   min-width: 0;
+  position: sticky;
+  top: 20px;
 }
 
 .stack--lg {
@@ -694,7 +696,7 @@ table {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--g400), var(--g700));
+  background: linear-gradient(135deg, var(--g400g50), var(--g700));
   color: #fff;
   font-weight: 700;
 }
@@ -799,12 +801,13 @@ table {
 }
 
 span.ui-tag {
-    background: #eff9e9;
-    padding: 8px 13px;
-    border-radius: 22px;
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
+  background: #eff9e9;
+  border-radius: 999px;
+  padding: 4px 14px;
+  color: var(--g800);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .ui-tag--sm {
