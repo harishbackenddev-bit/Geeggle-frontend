@@ -202,10 +202,10 @@ export const TalentCard = ({
       </Link>
       <div className="ui-muted-soft">{talent.headline}</div>
       <div className="meta-row">
-        {talent.country && (
+        {talent.location && (
           <span>
             <MapPin size={16} />
-            {talent.country}
+            {talent.location}
           </span>
         )}
         {!!talent.totalExperienceYears && (

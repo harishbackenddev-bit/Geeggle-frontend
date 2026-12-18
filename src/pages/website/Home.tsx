@@ -6,6 +6,7 @@ import { jobsApi, talentApi } from "@/services";
 import { MessageButton, SaveButton } from "@/components/cards";
 import { formatBudget, initials } from "@/lib/utils";
 import type { Job, User } from "@/types";
+import { MapPin, CircleCheck } from "lucide-react";
 
 const IMG = "/assets/images";
 
@@ -186,8 +187,8 @@ const Home = () => {
           <div className="market-card">
             <div className="section-heading">
               <h2>Latest Jobs & Gigs</h2>
-              <Link to="/jobs" className="view-all">
-                View All Jobs →
+              <Link to="/" className="view-all">
+                View All Jobs <img src={`${IMG}/right-green.webp`} alt="" />
               </Link>
             </div>
             {realJobs.length ? (
@@ -198,16 +199,20 @@ const Home = () => {
                   </div>
                   <div className="job-details">
                     <h3>
-                      <Link to={`/jobs/${j._id}`}>{j.title}</Link>
+                      <Link to={`/jobsss/${j._id}`}>{j.title}</Link>
                     </h3>
-                    <p>
-                      {j.workMode}{" "}
-                      {j.priceType === "Fixed" ? "Fixed Price" : j.jobType}
-                    </p>
+                    <div className="job-details-info">
+                      <p>
+                        {j.workMode}{" "}
+                      </p>
+                      <p>
+                        {j.priceType === "Fixed" ? "Fixed Price" : j.jobType}
+                      </p>
+                    </div>
                   </div>
                   <span className="price-tag">{formatBudget(j)}</span>
                   <span className="bookmark">
-                    {/* ✅ same as FindJobs — no <img> child, SaveButton renders filled/outline Bookmark */}
+
                     <SaveButton
                       plain
                       kind="job"
@@ -226,8 +231,8 @@ const Home = () => {
           <div className="market-card">
             <div className="section-heading">
               <h2>Featured Talent</h2>
-              <Link to="/talent" className="view-all">
-                View All Talent →
+              <Link to="/" className="view-all">
+                View All Talent  <img src={`${IMG}/right-green.webp`} alt="" />
               </Link>
             </div>
             {realTalent.length ? (
@@ -245,18 +250,21 @@ const Home = () => {
                   )}
                   <div className="talent-details">
                     <h3>
-                      <Link to={`/talent/${t._id}`}>{t.fullName}</Link>{" "}
-                      <span className="verified">●</span>
+                      <Link to={`/talentss/${t._id}`}>{t.fullName}</Link>{" "}
+                      <span className="verified">
+                        <CircleCheck size={15} />
+                      </span>
                     </h3>
                     {t.headline && <p>{t.headline}</p>}
-                    <p>
-                      {[
-                        t.country && `📍 ${t.country}`,
-                        t.hourlyRate ? `$${t.hourlyRate} / hr` : "",
-                      ]
-                        .filter(Boolean)
-                        .join(" ")}
-                    </p>
+                    <div className="talent-details-info">
+                      {t.location && (
+                        <p>
+                          <MapPin size={15} strokeWidth={2} className="location-icon" />
+                          <span>{t.location}</span>
+                        </p>
+                      )}
+                      {t.hourlyRate && <p>${t.hourlyRate} / hr</p>}
+                    </div>
                   </div>
                   <MessageButton userId={t._id} className="message-btn">
                     ☏ Message

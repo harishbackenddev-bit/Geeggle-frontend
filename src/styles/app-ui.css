@@ -110,7 +110,7 @@ table {
 /* ---------- layout helpers ---------- */
 .container {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1600px;
   margin: 0 auto;
   padding: 0 16px;
 }
@@ -798,13 +798,13 @@ table {
   gap: 8px;
 }
 
-.ui-tag {
-  border-radius: 999px;
-  background: var(--g50);
-  color: var(--g800);
-  font-size: 12px;
-  font-weight: 500;
-  padding: 4px 14px;
+span.ui-tag {
+    background: #eff9e9;
+    padding: 8px 13px;
+    border-radius: 22px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
 }
 
 .ui-tag--sm {
@@ -1662,4 +1662,4 @@ table {
     padding: 10px;
     font-size: 16px;
   }
-}.ui-toggle:disabled{opacity:.5;cursor:not-allowed}
+}
