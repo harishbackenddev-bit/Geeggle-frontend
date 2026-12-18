@@ -117,7 +117,32 @@ export const TrustStrip = ({ items = TRUST_ITEMS.slice(0, 4) }: { items?: typeof
     </div>
   </div>
 );
+const StepsArrow = () => (
+  <svg
+    className="steps__arrow"
+    width="65"
+    height="30"
+    viewBox="0 0 65 30"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <g
+      fill="none"
+      stroke="currentcolor"
+      strokeWidth="3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {/* Dashed sections */}
+      <path d="M4 15 H9" />
+      <path d="M16 15 H21" />
+      <path d="M28 15 H33" />
+      <path d="M40 15 H45" />
 
+      {/* Connected arrow */}
+      <path d="M45 15 H60 L51 6 M60 15 L51 24" />
+    </g>
+  </svg>
+);
 /** 3-step process row (How Geeggle works, Our approach) */
 export const StepsRow = ({ steps, tone = "green" }: { steps: { icon: ReactNode; title: string; text: string }[]; tone?: "green" | "blue" }) => (
   <div className={cn("steps", `steps--${tone}`)}>
@@ -125,7 +150,7 @@ export const StepsRow = ({ steps, tone = "green" }: { steps: { icon: ReactNode; 
       <div key={s.title} className="steps__item">
         <div className="steps__top">
           <span className="steps__icon">{s.icon}</span>
-          {i < steps.length - 1 && <ArrowRight size={20} className="steps__arrow" />}
+          {i < steps.length - 1 && <StepsArrow />}
         </div>
         <h3><span className="steps__num">{i + 1}</span>{s.title}</h3>
         <p>{s.text}</p>

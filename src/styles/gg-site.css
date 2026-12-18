@@ -55,32 +55,24 @@
     background: var(--white);
 }
 
-.gg-site h1,
-.gg-site h1 *,
-.gg-site h1 span {
-    font-size: var(--font-size-h1) !important;
+.gg-site h1 {
+    font-size: var(--font-size-h1);
 }
 
-.gg-site h2,
-.gg-site h2 *,
-.gg-site h2 span {
-    font-size: var(--font-size-h2) !important;
+.gg-site h2 {
+    font-size: var(--font-size-h2);
 }
 
-.gg-site h3,
-.gg-site h3 *,
-.gg-site h3 span {
-    font-size: var(--font-size-h3) !important;
+.gg-site h3 {
+    font-size: var(--font-size-h3);
 }
 
-.gg-site h4,
-.gg-site h4 *,
-.gg-site h4 span {
-    font-size: var(--font-size-h4) !important;
+.gg-site h4 {
+    font-size: var(--font-size-h4);
 }
 
 .gg-site p {
-    font-size: var(--font-size-p) !important;
+    font-size: var(--font-size-p);
 }
 
 /* GLOBAL FONT FAMILY */
@@ -513,7 +505,7 @@ a.view-all {
 }
 
 .gg-site .section-heading h2 {
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -.8px;
 }
 
@@ -611,7 +603,7 @@ a.view-all {
     background: var(--green);
     color: white;
     border-radius: 50%;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .gg-site .step-icon {
@@ -706,7 +698,7 @@ a.view-all {
 
 .gg-site .job-details h3,
 .gg-site .talent-details h3 {
-    font-weight: 700;
+    font-weight: 600;
     display: flex;
     align-items: center;
     gap: 6px;
@@ -726,7 +718,7 @@ a.view-all {
     border-radius: 30px;
     color: var(--dark-green);
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
     white-space: nowrap;
 }
 
@@ -799,7 +791,7 @@ a.view-all {
 }
 
 .gg-site .benefit h4 {
-    font-weight: 700;
+    font-weight: 600;
 }
 
 /* CTA */
@@ -844,7 +836,7 @@ a.view-all {
 .gg-site .cta-content a {
     display: inline-flex;
     border-radius: 30px;
-    font-weight: 700;
+    font-weight: 600;
     background: linear-gradient(135deg, #15b832, #007c1d);
     color: white;
     border-color: var(--green);
@@ -895,7 +887,7 @@ a.view-all {
     display: flex;
     gap: 17px;
     font-size: 20px;
-    font-weight: 700;
+    font-weight: 600;
     margin-top: 17px;
 }
 
@@ -1119,10 +1111,6 @@ html.js-motion .gg-site .gg-reveal.is-visible {
         --font-size-p: 16px;
     }
 
-    .container {
-        padding: 0 25px;
-    }
-
     .main-nav {
         gap: 15px;
         font-size: 11px;
@@ -1152,32 +1140,24 @@ html.js-motion .gg-site .gg-reveal.is-visible {
         grid-template-columns: repeat(3, 1fr);
     }
 
-    h1,
-    h1 *,
-    h1 span {
-        font-size: var(--font-size-h1) !important;
+    h1 {
+        font-size: var(--font-size-h1);
     }
 
-    h2,
-    h2 *,
-    h2 span {
-        font-size: var(--font-size-h2) !important;
+    h2 {
+        font-size: var(--font-size-h2);
     }
 
-    h3,
-    h3 *,
-    h3 span {
-        font-size: var(--font-size-h3) !important;
+    h3 {
+        font-size: var(--font-size-h3);
     }
 
-    h4,
-    h4 *,
-    h4 span {
-        font-size: var(--font-size-h4) !important;
+    h4 {
+        font-size: var(--font-size-h4);
     }
 
     p {
-        font-size: var(--font-size-p) !important;
+        font-size: var(--font-size-p);
     }
 
     .jobs-page .container {
@@ -1304,10 +1284,6 @@ html.js-motion .gg-site .gg-reveal.is-visible {
         --font-size-h3: 20px;
         --font-size-h4: 20px;
         --font-size-p: 16px;
-    }
-
-    .container {
-        padding: 0 16px;
     }
 
     .site-header {
