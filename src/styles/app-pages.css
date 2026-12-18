@@ -1,13 +1,16 @@
 /* ==========================================================================
    Geeggle – layouts, shared blocks and page styles (plain CSS)
    ========================================================================== */
+/* ==========================================================================
+   Geeggle – layouts, shared blocks and page styles (plain CSS)
+   ========================================================================== */
 h1,
 h2,
 h3,
 h4 {
    font-family: var(--font-family);
-   font-weight: var(--font-weight-boldsemibold);
-   line-height: var(--line-height-base)1;
+   font-weight: var(--font-weight-semibold);
+   line-height: 1;
    /* color: var(--black); */
 }
 
@@ -192,7 +195,6 @@ h4 {
 }
 
 .dash__name {
-   font-weight: 800;
    overflow: hidden;
    text-overflow: ellipsis;
    white-space: nowrap;
@@ -326,7 +328,6 @@ h4 {
 
 .banner h1 {
    font-size: 28px;
-   font-weight: 800;
 }
 
 .banner p {
@@ -361,7 +362,6 @@ h4 {
 .welcome h1 {
    position: relative;
    font-size: 28px;
-   font-weight: 800;
 }
 
 .welcome p {
@@ -397,7 +397,6 @@ h4 {
 
 .stat__value {
    font-size: 28px;
-   font-weight: 800;
    line-height: 1;
 }
 
@@ -448,7 +447,6 @@ h4 {
 
 .panel__head h3 {
    font-size: 18px;
-   font-weight: 800;
 }
 
 .panel__link {
@@ -560,7 +558,6 @@ h4 {
 
 .upgrade h4 {
    font-size: 20px;
-   font-weight: 800;
 }
 
 .upgrade p {
@@ -615,7 +612,6 @@ h4 {
 
 .cta h2 {
    font-size: 30px;
-   font-weight: 800;
 }
 
 .cta p {
@@ -633,7 +629,7 @@ h4 {
 .trust {
    border-radius: var(--radius-lg);
    background: rgba(240, 253, 244, .7);
-   padding: 20px 24px80px;
+   padding: 20px 80px;
 }
 
 .trust__grid {
@@ -648,7 +644,7 @@ h4 {
    }
 }
 
-@media (min-width: 1024px1025px) {
+@media (min-width: 1025px) {
    .trust__grid {
       grid-template-columns: repeat(4, 1fr);
    }
@@ -669,14 +665,14 @@ h4 {
 }
 
 .trust__title {
-   font-weight: 700600;
+   font-weight: 600;
    color: var(--ink);
    margin-bottom: 10px;
    font-size: 18px;
 }
 
 .trust__text {
-   font-size: 12px16px;
+   font-size: 16px;
    color: var(--soft);
 }
 
@@ -710,7 +706,7 @@ h4 {
 
 @media (min-width: 768px) {
    .steps__item {
-      align-items: flex-startcenter;
+      align-items: flex-start;
       text-align: left;
    }
 }
@@ -846,7 +842,7 @@ h4 {
 
 .job-row {
    display: flex;
-   align-items: centerflex-start;
+   align-items: center;
    gap: 12px;
    padding: 12px 0;
 }
@@ -858,7 +854,7 @@ h4 {
 
 .job-row__title {
    display: block;
-   font-weight: 700600;
+   font-weight: 600;
    overflow: hidden;
    text-overflow: ellipsis;
    white-space: nowrap;
@@ -912,7 +908,6 @@ h4 {
    align-items: center;
    gap: 6px;
    font-size: 20px;
-   font-weight: 800;
 }
 
 .talent-card__name:hover {
@@ -952,7 +947,6 @@ h4 {
 
 .talent-card__rate {
    font-size: 20px;
-   font-weight: 800;
 }
 
 .talent-card__rate span {
@@ -1092,9 +1086,7 @@ h4 {
    flex: 1;
 }
 
-.list-row__title {
-   font-weight: 800;
-}
+.list-row__title {}
 
 .list-row__title:hover {
    color: var(--g700);
@@ -1355,7 +1347,6 @@ h4 {
 
 .auth-card__title {
    font-size: 24px;
-   font-weight: 800;
    margin-bottom: 8px;
 }
 
@@ -1535,7 +1526,6 @@ h4 {
 
 .onboard__title {
    font-size: 30px;
-   font-weight: 800;
    margin-bottom: 4px;
 }
 
@@ -1667,7 +1657,6 @@ h4 {
    align-items: center;
    gap: 8px;
    margin-bottom: 12px;
-   font-weight: 800;
 }
 
 .tips-card h3 svg {
@@ -1748,7 +1737,6 @@ h4 {
    justify-content: center;
    gap: 6px;
    font-size: 20px;
-   font-weight: 800;
 }
 
 .preview__loc {
@@ -1832,7 +1820,6 @@ h4 {
 
 .settings__h {
    font-size: 24px;
-   font-weight: 800;
 }
 
 .settings__h.is-danger {
@@ -1990,7 +1977,6 @@ h4 {
 
 .chat__title h1 {
    font-size: 24px;
-   font-weight: 800;
 }
 
 .chat__filters {
@@ -2181,7 +2167,6 @@ h4 {
 
 .page-hero h1 {
    font-size: 40px;
-   font-weight: 800;
    line-height: 1.15;
 }
 
@@ -2212,7 +2197,7 @@ h4 {
 
 @media (min-width: 640px) {
    .page-hero h1 {
-      font-size: 48px40px;
+      font-size: 40px;
    }
 }
 
@@ -2226,12 +2211,11 @@ h4 {
 
 .page-body--wide {
    gap: 48px;
-   padding-top: 40px50px;
+   padding-top: 50px;
 }
 
 .page-title {
    font-size: 36px;
-   font-weight: 800;
 }
 
 .page-lead {
@@ -2275,7 +2259,6 @@ h4 {
 .how-block h2 {
    margin-top: 12px;
    font-size: 30px;
-   font-weight: 800;
    line-height: 1.2;
 }
 
@@ -2288,27 +2271,27 @@ h4 {
 .belief {
    display: flex;
    align-items: flex-start;
-   gap: 16px24px;
+   gap: 24px;
 }
 
 .belief__icon {
-   width: 48px50px;
-   height: 48px50px;
+   width: 50px;
+   height: 50px;
    flex-shrink: 0;
    display: flex;
    align-items: center;
    justify-content: center;
    border-radius: var(--radius);
-   background: var(--g50g100);
+   background: var(--g100);
    color: var(--g600);
 }
 
 .belief h3 {
-   fontmargin-weightbottom: 80010px;
+   margin-bottom: 10px;
 }
 
 .belief p {
-   font-size: 14px15px;
+   font-size: 15px;
    color: var(--soft);
 }
 
@@ -2336,7 +2319,6 @@ h4 {
 
 .about-stats__value {
    font-size: 24px;
-   font-weight: 800;
    color: var(--ink);
 }
 
@@ -2348,12 +2330,12 @@ h4 {
 .mission {
    border-radius: var(--radius-lg);
    background: var(--g50);
-   padding: 24px 32px100px;
+   padding: 24px 100px;
 }
 
 .mission h2 {
    font-size: 30px;
-   fontposition: relative;
+   position: relative;
 }
 
 .mission h2::after {
@@ -2361,8 +2343,8 @@ h4 {
    content: "";
    width: 2px;
    height: 100%;
-   right: -weight50px;
-   display: 800block;
+   right: -50px;
+   display: block;
    top: 0;
    background-color: #b8b8b8;
 }
@@ -2372,11 +2354,11 @@ h4 {
    font-size: 18px;
 }
 
-@media (min-width: 768px767px) {
+@media (min-width: 767px) {
    .mission {
       display: flex;
       align-items: center;
-      gap: 32px100px;
+      gap: 100px;
    }
 
    .mission p {
@@ -2387,29 +2369,26 @@ h4 {
 .center-title {
    text-align: center;
    font-size: 30px;
-   fontmargin-weightbottom: 80024px;
+   margin-bottom: 24px;
 }
-margin
+
 .audience {
    display: flex;
-   justify-bottomcontent: 24pxspace-between;
+   justify-content: space-between;
    gap: 30px;
    padding: 0 30px;
 }
 
-.audience > div {
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  justify-content: center;
-  gap: 16px;
-  padding: 20px 0;
-  width: 100%;
+.audience>div {
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   padding: 20px 0;
+   width: 100%;
 }
 
 .audience h3 {
    font-size: 20px;
-   font-weight: 800;
    color: var(--g700);
    margin-bottom: 10px;
 }
@@ -2420,29 +2399,21 @@ margin
    color: var(--soft);
 }
 
-.audience__art img {
-  width: 100%;
-  max-width: calc(100% - 300px);
-  display: block;
-  flex-shrink: 0;
-  object-fit: contain;
-  object-position: bottom;
+.audience img {
+   width: 100%;
+   max-width: calc(100% - 300px);
+   flex-shrink: 0;
+   object-fit: contain;
+   object-position: bottom;
 }
 
-@media (min-width: 640px) {
-  .audience__art img {
-    max-width: 100%;
-  }
-}
-
-.audience__artour-approch {
-  display: block;
-  gap: 100px;
+.our-approch {
+   gap: 100px;
 }
 
 .why {
    display: flex;
-   gap: 12px24px;
+   gap: 24px;
    color: var(--g600);
    position: relative;
 }
@@ -2473,7 +2444,7 @@ margin
 }
 
 .why p {
-   font-size: 14px16px;
+   font-size: 16px;
    color: var(--soft);
 }
 
@@ -2526,7 +2497,6 @@ margin
 
 .contact__head h2 {
    font-size: 24px;
-   font-weight: 800;
    color: var(--ink);
 }
 
@@ -2639,7 +2609,6 @@ margin
 
 .faq-banner h3 {
    font-size: 20px;
-   font-weight: 800;
 }
 
 .faq-banner p {
@@ -2716,7 +2685,6 @@ margin
 
 .help__bar h2 {
    font-size: 24px;
-   font-weight: 800;
 }
 
 .help__grid {
@@ -2775,7 +2743,6 @@ margin
 
 .pricing__head h1 {
    font-size: 40px;
-   font-weight: 800;
    line-height: 1.15;
 }
 
@@ -2810,7 +2777,6 @@ margin
 
 .plan h3 {
    font-size: 20px;
-   font-weight: 800;
 }
 
 .plan__price {
@@ -2820,7 +2786,6 @@ margin
 
 .plan__price span {
    font-size: 48px;
-   font-weight: 800;
    color: var(--ink);
 }
 
@@ -2880,7 +2845,6 @@ margin
 
 .filters__head h3 {
    font-size: 18px;
-   font-weight: 800;
 }
 
 .rate-row {
@@ -2900,7 +2864,6 @@ margin
 
 .results-bar h2 {
    font-size: 18px;
-   font-weight: 800;
 }
 
 .results-bar__tools {
@@ -2970,9 +2933,9 @@ margin
    align-items: start;
 }
 
-@media (min-width: 1024px1025px) {
+@media (min-width: 1025px) {
    .detail__grid {
-      grid-template-columns: minmax(0, 1fr) 380px500px;
+      grid-template-columns: minmax(0, 1fr) 500px;
    }
 }
 
@@ -2994,7 +2957,6 @@ margin
 
 .detail__headtext h1 {
    font-size: 30px;
-   font-weight: 800;
 }
 
 .detail__company {
@@ -3029,7 +2991,6 @@ margin
 .detail__body h2 {
    margin-bottom: 8px;
    font-size: 20px;
-   font-weight: 800;
 }
 
 .detail__skills {
@@ -3066,7 +3027,7 @@ margin
 
 .apply-card__head {
    background: linear-gradient(90deg, var(--g50), var(--g100));
-   padding: 20px32px;
+   padding: 32px;
    position: relative;
 }
 
@@ -3083,7 +3044,7 @@ margin
 
 .apply-card__head h3 {
    font-size: 24px;
-   fontmargin-weightbottom: 80010px;
+   margin-bottom: 10px;
 }
 
 .apply-card__head p {
@@ -3134,7 +3095,6 @@ margin
    align-items: center;
    gap: 8px;
    font-size: 36px;
-   font-weight: 800;
 }
 
 .profile-hero__headline {
@@ -3181,7 +3141,6 @@ margin
 .profile-main h2 {
    margin-bottom: 8px;
    font-size: 24px;
-   font-weight: 800;
 }
 
 .section-head {
@@ -3208,7 +3167,6 @@ margin
 
 .side-card__head h3 {
    font-size: 18px;
-   font-weight: 800;
 }
 
 .work-grid {
@@ -3362,8 +3320,8 @@ margin
 }
 
 .gg-site .avatar-fallback {
-   width: 48px64px;
-   height: 48px64px;
+   width: 64px;
+   height: 64px;
    border-radius: 50%;
    display: inline-flex;
    align-items: center;
@@ -3372,21 +3330,6 @@ margin
    color: #fff;
    font-weight: 700;
    flex-shrink: 0;
-}
-
-.talent-card__body {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-}
-
-.meta-row span {
-    color: var(--ink) !important;
-}
-
-.ui-muted-soft {
-    color: var(--ink);
-    font-size: 14px;
 }
 
 /* chat attachments */
@@ -3480,23 +3423,19 @@ margin
 /* About Us Page */
 .hero-container {
    display: flex;
+   align-items: flex-end;
    overflow: hidden;
    gap: 60px;
 }
 
 .hero-container img {
    width: 100%;
-   max-width: calc(100% - 800px);
-   object-fit: contain;
-   object-position: bottom;
+   max-width: calc(100% - 500px);
 }
 
 .hero-content {
    width: 100%;
    padding: 60px 0;
-   display: flex;
-   flex-direction: column;
-   justify-content: center;
 }
 
 .hero-padding-0 {
@@ -3512,13 +3451,9 @@ margin
    .auth-layout h1 span.highlight {
       display: block;
    }
-
-   .hero-container img {
-      max-width: calc(100% - 500px);
-   }
 }
 
-@media (max-width: 1280px1024px) {
+@media (max-width: 1024px) {
    .auth-layout {
       flex-direction: column;
       gap: 20px;
@@ -3655,6 +3590,12 @@ margin
 
    .detail__headtext h1 {
       font-size: 25px;
+   }
+
+   .apply__btn {
+      position: sticky;
+      bottom: 20px;
+      z-index: 10;
    }
 }
 
