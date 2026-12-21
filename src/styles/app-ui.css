@@ -226,7 +226,7 @@ table {
 }
 
 .ui-muted {
-  color: var(--mute);
+  color: var(--ink);
   font-size: 12px;
 }
 

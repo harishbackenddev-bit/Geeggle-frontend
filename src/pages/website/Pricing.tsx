@@ -10,19 +10,32 @@ const PLANS = [
 ];
 
 const Pricing = () => (
-  <div className="container page-body pricing">
-    <div className="pricing__head"><h1>Simple, <span className="ui-accent">transparent</span> pricing</h1><p>Start free. Upgrade when you need more visibility and speed.</p></div>
-    <div className="pricing__grid">
-      {PLANS.map((p) => (
-        <div key={p.name} className={cn("ui-card plan", p.featured && "is-featured")}>
-          <h3>{p.name}</h3>
-          <div className="plan__price"><span>{p.price}</span> {p.note}</div>
-          <ul>{p.features.map((f) => <li key={f}><Check size={20} />{f}</li>)}</ul>
-          <Link to={p.to}><Button full variant={p.featured ? "primary" : "outline"}>{p.cta}</Button></Link>
+  <div className="pricing">
+    <section className="page-hero hero-padding-0">
+      <div className="container hero-container">
+        <div className="hero-content">
+          <h1>Simple, <span className="ui-accent">Transparent Pricing</span></h1>
+          <p>Start free. Upgrade when you need more visibility and speed.</p>
         </div>
-      ))}
+        <img src="/assets/images/pricing-page-banner.webp" alt="pricing-page-banner" />
+      </div>
+    </section>
+    <div className="page-body">
+      <div className="container">
+        <div className="pricing__grid">
+          {PLANS.map((p) => (
+            <div key={p.name} className={cn("ui-card plan", p.featured && "is-featured")}>
+              <h3>{p.name}</h3>
+              <div className="plan__price"><span>{p.price}</span> {p.note}</div>
+              <ul>{p.features.map((f) => <li key={f}><Check size={20} />{f}</li>)}</ul>
+              <Link to={p.to}><Button full variant={p.featured ? "primary" : "outline"}>{p.cta}</Button></Link>
+            </div>
+          ))}
+        </div>
+        <p className="pricing__note">Prices shown are placeholders — connect your payment provider (Stripe/Razorpay) to activate billing.</p>
+      </div>
     </div>
-    <p className="pricing__note">Prices shown are placeholders — connect your payment provider (Stripe/Razorpay) to activate billing.</p>
+
   </div>
 );
 export default Pricing;
