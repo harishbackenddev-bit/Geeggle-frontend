@@ -703,10 +703,10 @@ table {
   font-weight: 700;
 }
 
-.ui-avatar__img.is-square,
-.ui-avatar__fallback.is-square {
-  border-radius: 12px;
-  background: var(--line-soft);
+.ui-avatar__img.is-square, .ui-avatar__fallback.is-square {
+    border-radius: 12px;
+    background: var(--line-soft);
+    color: var(--ink);
 }
 
 .ui-avatar__online {

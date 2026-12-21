@@ -19,6 +19,10 @@ h4 {
    /* color: var(--black); */
 }
 
+b{
+   font-weight: 600;
+}
+
 .auth-layout h1,
 .auth-layout h1 *,
 .auth-layout h1 span {
@@ -653,6 +657,9 @@ h4 {
    .view-toggle {
       display: none !important;
    }
+.detail__grid {
+    grid-template-columns: 1fr !important;
+}
 }
 
 @media (min-width: 640px) {
@@ -665,6 +672,10 @@ h4 {
    .trust__grid {
       grid-template-columns: repeat(4, 1fr);
    }
+}
+
+span.language {
+    display: none;
 }
 
 .trust__item {
@@ -2120,6 +2131,10 @@ h4 {
    margin: 12px 0;
 }
 
+ul.timeline {
+    margin-top: 20px;
+}
+
 .chat__day span {
    background: #fff;
    border-radius: 999px;
@@ -2793,6 +2808,15 @@ h4 {
    .help__bar h2 {
       font-size: 18px;
    }
+
+   .ui-avatar__online {
+    right: 28px;
+    bottom: 3px;
+    width: 19px;
+    height: 19px;
+}
+
+
 
    .detail__head {
       flex-direction: column;
@@ -3640,6 +3664,10 @@ pricing__head {
       gap: 20px;
    }
 
+   .ui-btn--lg {
+    padding: 10px 20px;
+}
+
    .auth-layout__image {
       max-width: 500px;
       position: absolute;
@@ -3741,10 +3769,6 @@ pricing__head {
       font-size: 16px;
    }
 
-   .ui-btn--lg {
-      padding: 9px 19px;
-      font-size: 16px;
-   }
 
    .auth-layout__features {
       display: none;
@@ -3819,10 +3843,6 @@ pricing__head {
    }
 }
 
-
-.legal {
-   max-width: 1200px;
-}
 
 .legal__banner {
    display: flex;
