@@ -647,6 +647,7 @@ table {
 
 .radio-row input {
   accent-color: var(--g600);
+  margin: 0;
 }
 
 .otp-input {
@@ -801,15 +802,14 @@ table {
 }
 
 span.ui-tag {
-  background: #eff9e9;
-  border-radius: 999px;
-  padding: 4px 14px;
-  color: var(--g800);
-  font-size: 12px;
-  font-weight: 500;
-  white-space: nowrap;
+    background: #eff9e9;
+    border-radius: 999px;
+    padding: 10px 14px;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
 }
-
 .ui-tag--sm {
   padding: 2px 10px;
 }

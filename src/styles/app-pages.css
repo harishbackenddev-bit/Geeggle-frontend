@@ -638,6 +638,18 @@ h4 {
    grid-template-columns: 1fr;
 }
 
+
+
+
+
+
+
+@media (max-width:1280px){
+.view-toggle {
+    display: none !important;
+}
+}
+
 @media (min-width: 640px) {
    .trust__grid {
       grid-template-columns: repeat(2, 1fr);
@@ -964,13 +976,18 @@ h4 {
 }
 
 .talent-card__rate {
-   font-size: 20px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.talent-card.ui-card .talent-card__skills {
+    display: none;
 }
 
 .talent-card__rate span {
-   font-size: 14px;
-   font-weight: 600;
-   color: var(--soft);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
 }
 
 .talent-card__actions {
@@ -2483,13 +2500,6 @@ h4 {
    color: var(--soft);
 }
 
-.contact__grid {
-   display: grid;
-   gap: 24px;
-   margin-top: 32px;
-   grid-template-columns: 1fr;
-}
-
 .center-heading {
    text-align: center;
    margin-bottom: 50px;
@@ -2511,6 +2521,15 @@ h4 {
    color: var(--g600);
 }
 
+.contact__grid {
+   display: grid;
+   gap: 24px;
+   margin-top: 30px;
+   grid-template-columns: 1fr;
+}
+
+
+
 @media (min-width: 1024px) {
    .contact__grid {
       grid-template-columns: repeat(2, 1fr);
@@ -2521,25 +2540,25 @@ h4 {
 .contact__card {
    padding: 24px;
 }
-
+ 
 .contact__head {
    display: flex;
-   align-items: center;
    gap: 12px;
    margin-bottom: 16px;
    color: var(--g600);
 }
-
+ 
 .contact__head h2 {
    font-size: 24px;
    color: var(--ink);
+   margin-bottom: 10px;
 }
-
+ 
 .contact__head p {
    font-size: 14px;
    color: var(--soft);
 }
-
+ 
 .help-search {
    display: flex;
    overflow: hidden;
@@ -2547,12 +2566,12 @@ h4 {
    border-radius: var(--radius);
    margin-bottom: 16px;
 }
-
+ 
 .help-search input {
    flex: 1;
    border: 0;
    outline: none;
-   padding: 10px 16px;
+   padding: 15px 16px;
    font-size: 14px;
 }
 
