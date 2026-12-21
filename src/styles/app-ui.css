@@ -231,16 +231,17 @@ table {
 }
 
 .ui-muted-soft {
-    color: var(--ink);
-    font-size: 14px;
+  color: var(--ink);
+  font-size: 14px;
 }
 
 .talent-card__body {
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: column;
-    gap: 5px;
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 5px;
 }
+
 .ui-spin {
   animation: ui-spin 1s linear infinite;
 }
@@ -705,6 +706,7 @@ table {
 .ui-avatar__img.is-square,
 .ui-avatar__fallback.is-square {
   border-radius: 12px;
+  background: var(--line-soft);
 }
 
 .ui-avatar__online {
@@ -802,14 +804,15 @@ table {
 }
 
 span.ui-tag {
-    background: #eff9e9;
-    border-radius: 999px;
-    padding: 10px 14px;
-    color: var(--ink);
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
+  background: #eff9e9;
+  border-radius: 999px;
+  padding: 10px 14px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
 }
+
 .ui-tag--sm {
   padding: 2px 10px;
 }
