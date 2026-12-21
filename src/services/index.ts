@@ -50,6 +50,7 @@ export const userApi = {
   notifications: () => api.get("/user/notifications"),
   readNotifications: () => api.post("/user/notifications/read"),
   talentProfile: (id: string) => api.get(`/user/talent/${id}`),
+    uploadPortfolioImage: (f: File) => { const d = new FormData(); d.append("image", f); return api.post("/user/portfolio-image", d); },
 };
 
 export const jobsApi = {

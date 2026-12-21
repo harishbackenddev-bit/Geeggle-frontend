@@ -10,6 +10,7 @@ import { useFetch } from "@/hooks/useFetch";
 import { userApi } from "@/services";
 import api, { errMsg } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import PortfolioImage from "@/components/forms/PortfolioImage";
 
 const TABS = [["basic", "Basic Information"], ["skills", "Skills & Expertise"], ["experience", "Work Experience"], ["portfolio", "Portfolio"], ["certs", "Certifications"]];
 
@@ -61,6 +62,7 @@ const MyProfile = () => {
               <div className="repeat-head"><b>Portfolio / Links</b><Button size="sm" variant="soft" onClick={() => set("portfolio", [...(d.portfolio || []), { title: "", url: "" }])}><Plus size={16} />Add</Button></div>
               {!(d.portfolio || []).length && <p className="ui-nodata">No portfolio items added</p>}
               {(d.portfolio || []).map((p: any, i: number) => <div key={i} className="repeat-item repeat-item--portfolio"><Input placeholder="Project title" value={p.title || ""} onChange={(e) => list("portfolio", i, "title", e.target.value)} /><Input placeholder="https://…" value={p.url || ""} onChange={(e) => list("portfolio", i, "url", e.target.value)} /><RemoveBtn onClick={() => set("portfolio", d.portfolio.filter((_: any, j: number) => j !== i))} /></div>)}
+           {(d.portfolio || []).map((p: any, i: number) => <div key={p._id || i} className="repeat-item repeat-item--portfolio"><PortfolioImage value={p.image} onChange={(url) => list("portfolio", i, "image", url)} /><Input placeholder="Project title" value={p.title || ""} onChange={(e) => list("portfolio", i, "title", e.target.value)} /><Input placeholder="Project link (optional) https://…" value={p.url || ""} onChange={(e) => list("portfolio", i, "url", e.target.value)} /><RemoveBtn onClick={() => set("portfolio", d.portfolio.filter((_: any, j: number) => j !== i))} /></div>)}
             </>)}
             {tab === "certs" && (<>
               <div className="repeat-head"><b>Certifications (optional)</b><Button size="sm" variant="soft" onClick={() => set("certifications", [...(d.certifications || []), { name: "", issuer: "", year: "" }])}><Plus size={16} />Add</Button></div>
