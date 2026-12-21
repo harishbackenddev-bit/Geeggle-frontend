@@ -3674,3 +3674,25 @@ h4 {
    }
 }
 
+.legal { max-width: 1400px; }
+.legal__banner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px; border-radius: 16px; background: linear-gradient(120deg, #f0fdf4, #dcfce7); border: 1px solid #bbf7d0; overflow: hidden; }
+.legal__banner h1 { margin: 0 0 6px; font-size: 28px; }
+.legal__banner p { margin: 0; color: #4b5563; }
+.legal__banner-icon { color: #16a34a; flex: none; }
+.legal__updated { display: flex; align-items: center; gap: 8px; margin: 18px 0 10px; color: #4b5563; font-size: 14px; }
+.legal__intro { margin: 0 0 18px; line-height: 1.6; color: #111827; }
+.legal__list { display: grid; gap: 12px; }
+.legal__item { border: 1px solid #e5e7eb; border-radius: 14px; background: #fff; overflow: hidden; }
+.legal__item.is-open { border-color: #86efac; }
+.legal__head { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; border: 0; background: none; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.legal__head:disabled { cursor: default; }
+.legal__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: #f0fdf4; color: #15803d; flex: none; }
+.legal__text { flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: #4b5563; line-height: 1.45; }
+.legal__text b { color: #111827; font-size: 16px; }
+.legal__chev { color: #15803d; flex: none; transition: transform .2s; }
+.legal__item.is-open .legal__chev { transform: rotate(180deg); }
+.legal__body { padding: 0 16px 16px 78px; color: #374151; font-size: 14px; line-height: 1.65; }
+.legal__body p { margin: 0 0 8px; }
+.legal__note { margin-top: 18px; padding: 14px 18px; border-radius: 12px; background: #f0fdf4; color: #166534; font-size: 14px; }
+.legal__note a { color: #15803d; font-weight: 700; text-decoration: underline; }
+@media (max-width: 640px) { .legal__banner h1 { font-size: 22px; } .legal__banner-icon { display: none; } .legal__body { padding-left: 16px; } .legal__icon { width: 42px; height: 42px; } }

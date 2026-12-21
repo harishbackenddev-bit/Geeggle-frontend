@@ -15,6 +15,9 @@ import AboutUs from "@/pages/website/AboutUs";
 import Contact from "@/pages/website/Contact";
 import HelpCenter from "@/pages/website/HelpCenter";
 import Pricing from "@/pages/website/Pricing";
+import CookiePolicy from "@/pages/website/CookiePolicy";
+import Terms from "@/pages/website/Terms";
+import Privacy from "@/pages/website/Privacy";
 
 import Login from "@/pages/auth/Login";
 import ForgotPassword from "@/pages/auth/ForgotPassword";
@@ -65,6 +68,9 @@ const AppRoutes = () => (
       <Route path="/contact" element={<Contact />} />
       <Route path="/help" element={<HelpCenter />} />
       <Route path="/pricing" element={<Pricing />} />
+      <Route path="/terms" element={<Terms />} />
+      <Route path="/privacy" element={<Privacy />} />
+      <Route path="/cookies" element={<CookiePolicy />} />
     </Route>
 
     <Route element={<ProtectedRoute />}>

@@ -86,7 +86,7 @@ const Footer = () => (
         </div>
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} Geeggle. All rights reserved.</p>
-          <div className="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookies</a></div>
+          <div className="footer-legal"><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms of Service</Link><Link to="/cookies">Cookies</Link></div>
         </div>
       </div>
     </footer>
