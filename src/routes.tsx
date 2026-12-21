@@ -18,6 +18,7 @@ import Pricing from "@/pages/website/Pricing";
 import CookiePolicy from "@/pages/website/CookiePolicy";
 import Terms from "@/pages/website/Terms";
 import Privacy from "@/pages/website/Privacy";
+import SafetyTrust from "@/pages/website/SafetyTrust";
 
 import Login from "@/pages/auth/Login";
 import ForgotPassword from "@/pages/auth/ForgotPassword";
@@ -71,6 +72,7 @@ const AppRoutes = () => (
       <Route path="/terms" element={<Terms />} />
       <Route path="/privacy" element={<Privacy />} />
       <Route path="/cookies" element={<CookiePolicy />} />
+      <Route path="/safety-trust" element={<SafetyTrust />} />
     </Route>
 
     <Route element={<ProtectedRoute />}>
