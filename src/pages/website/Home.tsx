@@ -263,7 +263,10 @@ const Home = () => {
                           <span>{t.location}</span>
                         </p>
                       )}
-                      {t.hourlyRate && <p>${t.hourlyRate} / hr</p>}
+
+                      {t.privacy?.showHourlyRate && t.hourlyRate != null && (
+                        <p>${t.hourlyRate} / hr</p>
+                      )}
                     </div>
                   </div>
                   <MessageButton userId={t._id} className="message-btn">

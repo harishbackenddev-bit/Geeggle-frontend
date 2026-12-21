@@ -222,11 +222,11 @@ export const TalentCard = ({
       <SkillTags skills={talent.skills} max={5} size="sm" />
     </div>
     <div className="talent-card__side">
-      {!!talent.hourlyRate && (
-        <div className="talent-card__rate">
-          ${talent.hourlyRate} <span>/ hr</span>
-        </div>
-      )}
+{talent.privacy?.showHourlyRate && talent.hourlyRate != null && (
+  <div className="talent-card__rate">
+    ${talent.hourlyRate} <span>/ hr</span>
+  </div>
+)}
       <div className="talent-card__actions">
         <SaveButton
           kind="talent"

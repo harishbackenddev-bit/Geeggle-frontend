@@ -159,7 +159,18 @@ const Settings = () => {
           {tab === "notifications" && <Notifications prefs={<Prefs title="Email & Notifications" sub="Choose what you want to be notified about." field="notificationPrefs" items={[["email", "Email notifications", "Important updates by email"], ["push", "Push notifications", "Alerts on your devices and inside Geeggle"], ["jobAlerts", "Job alerts", "New jobs matching your alerts"], ["messages", "Messages", "When someone sends you a message"], ["marketing", "Tips & offers", "Product news and promotions"]]} />} />}
           {tab === "security" && <Security />}
           {tab === "billing" && <Billing />}
-          {tab === "privacy" && <Prefs title="Privacy & Visibility" sub="Control what others can see." field="privacy" items={user?.role === "employer" ? [["profileVisible", "Show company profile publicly", "Visible to talent"]] : [["profileVisible", "Public profile", "Appear in Find Talent and search"], ["showHourlyRate", "Show hourly rate", "Display your rate on your profile"], ["showOnlineStatus", "Show online status", "Green dot when available"]]} />}
+         {tab === "privacy" && (
+  <Prefs
+    title="Privacy & Visibility"
+    sub="Control what others can see."
+    field="privacy"
+    items={
+      user?.role === "employer"
+        ? [["profileVisible", "Show company profile publicly", "Visible to talent"]]
+        : [["showHourlyRate", "Show hourly rate", "Display your rate on your profile"]]
+    }
+  />
+)}
           {tab === "delete" && <Delete />}
         </Card></div></div>
   );
