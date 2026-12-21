@@ -705,7 +705,6 @@ table {
 .ui-avatar__img.is-square,
 .ui-avatar__fallback.is-square {
   border-radius: 12px;
-  background: var(--line-soft);
 }
 
 .ui-avatar__online {

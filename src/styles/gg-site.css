@@ -907,7 +907,8 @@ span.search-icon img {
 }
 
 .gg-site .footer-column h3 {
-    margin-bottom: 8px;
+ margin-bottom: 15px;
+font-size: 18px;
 }
 
 .gg-site .footer-column a {
