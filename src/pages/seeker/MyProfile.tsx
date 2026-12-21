@@ -58,12 +58,46 @@ const MyProfile = () => {
               {!(d.education || []).length && <p className="ui-nodata">No education added</p>}
               {(d.education || []).map((e: any, i: number) => <div key={i} className="repeat-item repeat-item--4"><Input placeholder="Degree" value={e.degree || ""} onChange={(x) => list("education", i, "degree", x.target.value)} /><Input placeholder="School" value={e.school || ""} onChange={(x) => list("education", i, "school", x.target.value)} /><Input placeholder="From" value={e.from || ""} onChange={(x) => list("education", i, "from", x.target.value)} /><div className="repeat-item__to"><Input placeholder="To" value={e.to || ""} onChange={(x) => list("education", i, "to", x.target.value)} /><RemoveBtn onClick={() => set("education", d.education.filter((_: any, j: number) => j !== i))} /></div></div>)}
             </>)}
-            {tab === "portfolio" && (<>
-              <div className="repeat-head"><b>Portfolio / Links</b><Button size="sm" variant="soft" onClick={() => set("portfolio", [...(d.portfolio || []), { title: "", url: "" }])}><Plus size={16} />Add</Button></div>
-              {!(d.portfolio || []).length && <p className="ui-nodata">No portfolio items added</p>}
-              {(d.portfolio || []).map((p: any, i: number) => <div key={i} className="repeat-item repeat-item--portfolio"><Input placeholder="Project title" value={p.title || ""} onChange={(e) => list("portfolio", i, "title", e.target.value)} /><Input placeholder="https://…" value={p.url || ""} onChange={(e) => list("portfolio", i, "url", e.target.value)} /><RemoveBtn onClick={() => set("portfolio", d.portfolio.filter((_: any, j: number) => j !== i))} /></div>)}
-           {(d.portfolio || []).map((p: any, i: number) => <div key={p._id || i} className="repeat-item repeat-item--portfolio"><PortfolioImage value={p.image} onChange={(url) => list("portfolio", i, "image", url)} /><Input placeholder="Project title" value={p.title || ""} onChange={(e) => list("portfolio", i, "title", e.target.value)} /><Input placeholder="Project link (optional) https://…" value={p.url || ""} onChange={(e) => list("portfolio", i, "url", e.target.value)} /><RemoveBtn onClick={() => set("portfolio", d.portfolio.filter((_: any, j: number) => j !== i))} /></div>)}
-            </>)}
+{tab === "portfolio" && (
+  <>
+    <div className="repeat-head">
+      <b>Portfolio / Links</b>
+      <Button
+        size="sm"
+        variant="soft"
+        onClick={() =>
+          set("portfolio", [...(d.portfolio || []), { title: "", url: "", image: "" }])
+        }
+      >
+        <Plus size={16} />Add
+      </Button>
+    </div>
+
+    {!(d.portfolio || []).length && <p className="ui-nodata">No portfolio items added</p>}
+
+    {(d.portfolio || []).map((p: any, i: number) => (
+      <div key={p._id || i} className="repeat-item repeat-item--portfolio">
+        <PortfolioImage
+          value={p.image}
+          onChange={(url) => list("portfolio", i, "image", url)}
+        />
+        <Input
+          placeholder="Project title"
+          value={p.title || ""}
+          onChange={(e) => list("portfolio", i, "title", e.target.value)}
+        />
+        <Input
+          placeholder="Project link (optional) https://…"
+          value={p.url || ""}
+          onChange={(e) => list("portfolio", i, "url", e.target.value)}
+        />
+        <RemoveBtn
+          onClick={() => set("portfolio", d.portfolio.filter((_: any, j: number) => j !== i))}
+        />
+      </div>
+    ))}
+  </>
+)}
             {tab === "certs" && (<>
               <div className="repeat-head"><b>Certifications (optional)</b><Button size="sm" variant="soft" onClick={() => set("certifications", [...(d.certifications || []), { name: "", issuer: "", year: "" }])}><Plus size={16} />Add</Button></div>
               {!(d.certifications || []).length && <p className="ui-nodata">No certifications added</p>}
