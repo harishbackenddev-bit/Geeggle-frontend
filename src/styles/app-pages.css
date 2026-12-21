@@ -840,12 +840,12 @@ h4 {
 }
 
 .meta-row {
-   display: flex;
-   flex-wrap: wrap;
-   align-items: center;
-   gap: 4px 16px;
-   font-size: 14px;
-   color: var(--soft);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 16px;
+    font-size: 14px;
+    color: var(--ink);
 }
 
 .meta-row span {

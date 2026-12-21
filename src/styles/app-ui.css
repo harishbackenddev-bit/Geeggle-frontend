@@ -231,10 +231,16 @@ table {
 }
 
 .ui-muted-soft {
-  color: var(--soft);
-  font-size: 14px;
+    color: var(--ink);
+    font-size: 14px;
 }
 
+.talent-card__body {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 5px;
+}
 .ui-spin {
   animation: ui-spin 1s linear infinite;
 }
